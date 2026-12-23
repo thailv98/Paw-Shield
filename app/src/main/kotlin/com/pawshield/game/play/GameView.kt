@@ -66,6 +66,14 @@ class GameView @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
         invalidate()
     }
 
+    /** Whether the solution of the level is shown to trace. */
+    val showsGuide get() = renderer?.showsGuide == true
+
+    fun showGuide() {
+        renderer?.showsGuide = true
+        invalidate()
+    }
+
     /** Lets go of the level and the memory it needs. */
     fun clear() {
         session = null

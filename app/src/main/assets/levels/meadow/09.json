@@ -1,5 +1,11 @@
 {
   "name": "Garden Steps",
+  "solution": [
+    { "x": 4.1, "y": 11.8 },
+    { "x": 4.1, "y": 10.6 },
+    { "x": 6.1, "y": 10.6 },
+    { "x": 6.1, "y": 11.8 }
+  ],
   "surviveSeconds": 8,
   "ink": 8.5,
   "starInk": 6.0,

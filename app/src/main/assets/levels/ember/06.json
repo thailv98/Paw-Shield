@@ -1,5 +1,11 @@
 {
   "name": "Volcano Side",
+  "solution": [
+    { "x": 4, "y": 10.6 },
+    { "x": 4.3, "y": 9.1 },
+    { "x": 6.5, "y": 9.1 },
+    { "x": 6.8, "y": 11.45 }
+  ],
   "surviveSeconds": 13,
   "ink": 8.0,
   "starInk": 7.5,

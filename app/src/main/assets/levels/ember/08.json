@@ -1,5 +1,11 @@
 {
   "name": "Three Little Pups",
+  "solution": [
+    { "x": 1.3, "y": 12.8 },
+    { "x": 1.3, "y": 11.2 },
+    { "x": 8.7, "y": 11.2 },
+    { "x": 8.7, "y": 12.8 }
+  ],
   "surviveSeconds": 13,
   "ink": 14.0,
   "starInk": 12.0,

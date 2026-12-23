@@ -1,6 +1,12 @@
 {
   "name": "Blizzard",
   "hint": "They are coming from everywhere!",
+  "solution": [
+    { "x": 3.25, "y": 9.7 },
+    { "x": 3.25, "y": 7.4 },
+    { "x": 6.75, "y": 7.4 },
+    { "x": 6.75, "y": 9.7 }
+  ],
   "surviveSeconds": 12,
   "ink": 11.0,
   "starInk": 10.0,

@@ -1,5 +1,11 @@
 {
   "name": "Falling Rocks",
+  "solution": [
+    { "x": 3.8, "y": 12.8 },
+    { "x": 3.8, "y": 11.2 },
+    { "x": 6.2, "y": 11.2 },
+    { "x": 6.2, "y": 12.8 }
+  ],
   "surviveSeconds": 12,
   "ink": 8.0,
   "starInk": 7.0,

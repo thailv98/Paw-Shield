@@ -1,6 +1,12 @@
 {
   "name": "Under the Porch",
   "hint": "The porch only covers one side",
+  "solution": [
+    { "x": 3.55, "y": 12.8 },
+    { "x": 3.55, "y": 11.6 },
+    { "x": 5.2, "y": 11.6 },
+    { "x": 5.2, "y": 12.8 }
+  ],
   "surviveSeconds": 7,
   "ink": 8.5,
   "starInk": 5.5,

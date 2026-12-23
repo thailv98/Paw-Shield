@@ -1,5 +1,11 @@
 {
   "name": "Boulder Alley",
+  "solution": [
+    { "x": 3.5, "y": 12.8 },
+    { "x": 4, "y": 11.3 },
+    { "x": 6, "y": 11.3 },
+    { "x": 6.5, "y": 12.8 }
+  ],
   "surviveSeconds": 10,
   "ink": 7.5,
   "starInk": 6.5,

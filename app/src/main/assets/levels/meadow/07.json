@@ -1,6 +1,12 @@
 {
   "name": "Two Friends",
   "hint": "Every puppy needs to be safe",
+  "solution": [
+    { "x": 1.8, "y": 12.8 },
+    { "x": 1.8, "y": 11.1 },
+    { "x": 8.2, "y": 11.1 },
+    { "x": 8.2, "y": 12.8 }
+  ],
   "surviveSeconds": 8,
   "ink": 16.0,
   "starInk": 12.5,

@@ -1,6 +1,12 @@
 {
   "name": "Frozen Slope",
   "hint": "Something solid stops the slide",
+  "solution": [
+    { "x": 5.4, "y": 11 },
+    { "x": 5.4, "y": 9.7 },
+    { "x": 8.5, "y": 9.7 },
+    { "x": 8.5, "y": 10.9 }
+  ],
   "surviveSeconds": 10,
   "ink": 8.5,
   "starInk": 7.0,

@@ -8,9 +8,10 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.widget.TextView
+import com.pawshield.core.economy.AchievementStatus
+import com.pawshield.core.economy.SaveData
 import com.pawshield.core.game.GameSession
 import com.pawshield.core.game.Phase
-import com.pawshield.core.progress.Progress
 import com.pawshield.core.progress.LevelState
 import com.pawshield.game.map.LevelNodeView
 import com.pawshield.game.map.WorldMapView
@@ -65,8 +66,15 @@ class MainActivityTest {
     private val arch = listOf(3.9f to 12.8f, 3.9f to 11.2f, 6.1f to 11.2f, 6.1f to 12.8f)
     private val uselessLine = listOf(1f to 6f, 3f to 6f)
 
+    private val economy = app.economy
+    private val config = economy.config
+    private var today = 20_000L
+
     @Before
-    fun waitForSavedProgress() = waitUntil { isVisible(R.id.home_screen) }
+    fun waitForSavedProgress() {
+        app.today = { today }
+        waitUntil { isVisible(R.id.home_screen) }
+    }
 
     @Test
     fun `a new player can only open the first level`() {
@@ -132,6 +140,11 @@ class MainActivityTest {
         screenshot("won")
         waitUntil { node(1).state == LevelState.OPEN }
         assertEquals(3, savedProgress().starsFor(catalog.levels[0].id))
+        val paid = config.firstWinCoins + 3 * config.coinsPerStar + config.perfectBonus
+        assertEquals(config.startingCoins + paid, savedGame().coins)
+        assertTrue(isVisible(R.id.overlay_reward))
+        assertEquals("+$paid", text(R.id.overlay_reward_total))
+        assertTrue(text(R.id.overlay_reward_lines).contains("First Shield"))
         click(R.id.overlay_primary)
         passTime(1f)
         assertTrue(text(R.id.level_name).startsWith("2."))
@@ -142,11 +155,9 @@ class MainActivityTest {
     @Test
     fun `replaying a level never lowers its stars`() {
         val level = catalog.levels[0].id
-        runBlocking {
-            app.progressStore.recordWin(level, 3).join()
-            app.progressStore.recordWin(level, 1).join()
-            app.progressStore.recordWin(catalog.levels[1].id, 2).join()
-        }
+        win(level, 3)
+        win(level, 1)
+        win(catalog.levels[1].id, 2)
         assertEquals(3, savedProgress().starsFor(level))
         waitUntil { node(2).state == LevelState.OPEN }
         openLevel(0)
@@ -172,6 +183,186 @@ class MainActivityTest {
         assertNotSame(old, session)
         assertEquals(Phase.DRAWING, session.phase)
         assertFalse(isVisible(R.id.overlay))
+    }
+
+    @Test
+    fun `replaying a won level pays a small bonus once per attempt`() {
+        completeUpTo(1)
+        val before = savedGame().coins
+        openLevel(0)
+        draw(arch)
+        passTime(9f)
+        waitUntil { savedGame().coins > before }
+        assertEquals(before + config.replayCoins, savedGame().coins)
+        animate(2f)
+        assertEquals("+${config.replayCoins}", text(R.id.overlay_reward_total))
+        // Waiting on the result panel does not pay again.
+        passTime(2f)
+        assertEquals(before + config.replayCoins, savedGame().coins)
+    }
+
+    @Test
+    fun `the first level shows its solution for free`() {
+        openLevel(0)
+        assertTrue(gameView.showsGuide)
+        assertFalse(isVisible(R.id.hint_cell))
+        assertEquals(config.startingCoins, savedGame().coins)
+    }
+
+    @Test
+    fun `a hint costs coins once and shows the way`() {
+        completeUpTo(1)
+        val before = savedGame().coins
+        openLevel(1)
+        assertTrue(isVisible(R.id.hint_cell))
+        assertEquals(config.hintCost.toString(), text(R.id.hint_price))
+        click(R.id.hint_button)
+        assertTrue(isVisible(R.id.hint_panel))
+        screenshot("hint_offer")
+        // Back only closes the offer.
+        pressBack()
+        assertFalse(isVisible(R.id.hint_panel))
+        assertEquals(before, savedGame().coins)
+        click(R.id.hint_button)
+        click(R.id.hint_buy)
+        waitUntil { !isVisible(R.id.hint_panel) }
+        assertEquals(before - config.hintCost, savedGame().coins)
+        assertTrue(gameView.showsGuide)
+        assertFalse(isVisible(R.id.hint_cell))
+        assertEquals(activity.getString(R.string.hint_shown), text(R.id.hint))
+        passTime(1f)
+        screenshot("hint_shown")
+        click(R.id.restart_button)
+        assertTrue(gameView.showsGuide)
+        assertEquals(before - config.hintCost, savedGame().coins)
+    }
+
+    @Test
+    fun `without enough coins a hint is refused and nothing is taken`() {
+        completeUpTo(1)
+        change { it.copy(coins = config.hintCost - 1) }
+        openLevel(1)
+        click(R.id.hint_button)
+        click(R.id.hint_buy)
+        assertTrue(isVisible(R.id.hint_panel))
+        assertEquals(activity.resources.getQuantityString(R.plurals.hint_not_enough, 1, 1), text(R.id.hint_balance))
+        screenshot("hint_poor")
+        passTime(0.5f)
+        assertEquals(config.hintCost - 1, savedGame().coins)
+        assertFalse(gameView.showsGuide)
+    }
+
+    @Test
+    fun `after three losses in a row the hint is free`() {
+        completeUpTo(1)
+        change { it.copy(coins = 0) }
+        openLevel(1)
+        assertEquals(config.hintCost.toString(), text(R.id.hint_price))
+        repeat(config.freeHintAfterLosses) {
+            draw(uselessLine)
+            passTime(9f)
+            assertEquals(Phase.LOST, session.phase)
+            click(R.id.overlay_primary)
+        }
+        assertEquals(activity.getString(R.string.free), text(R.id.hint_price))
+        click(R.id.hint_button)
+        click(R.id.hint_buy)
+        waitUntil { gameView.showsGuide }
+        assertEquals(0, savedGame().coins)
+    }
+
+    @Test
+    fun `daily treats are claimed once a day and build a week`() {
+        assertTrue(isVisible(R.id.home_daily_badge))
+        click(R.id.home_daily)
+        assertTrue(isVisible(R.id.daily_panel))
+        animate(0.5f)
+        screenshot("daily")
+        click(R.id.daily_claim)
+        waitUntil { savedGame().coins == config.startingCoins + config.daily[0].coins }
+        animate(1f)
+        screenshot("daily_claimed")
+        assertFalse(activity.findViewById<View>(R.id.daily_claim).isEnabled)
+        click(R.id.daily_claim)
+        passTime(0.5f)
+        assertEquals(config.startingCoins + config.daily[0].coins, savedGame().coins)
+        pressBack()
+        assertFalse(isVisible(R.id.daily_panel))
+        assertFalse(isVisible(R.id.home_daily_badge))
+
+        // The next day, after the game was away for a while.
+        today++
+        controller.pause().resume()
+        passTime(0.2f)
+        assertTrue(isVisible(R.id.home_daily_badge))
+        click(R.id.home_daily)
+        click(R.id.daily_claim)
+        waitUntil { savedGame().daily.streak == 2 }
+        assertEquals(config.startingCoins + config.daily[0].coins + config.daily[1].coins, savedGame().coins)
+    }
+
+    @Test
+    fun `trophies are earned by playing and collected on the trophy screen`() {
+        assertFalse(isVisible(R.id.home_trophies_badge))
+        completeUpTo(10)
+        passTime(0.5f)
+        assertTrue(isVisible(R.id.home_trophies_badge))
+        click(R.id.home_trophies)
+        assertTrue(isVisible(R.id.trophies_panel))
+        animate(0.3f)
+        screenshot("trophies")
+        val before = savedGame().coins
+        val ready = economy.achievements(savedGame()).filter { it.status == AchievementStatus.READY }
+        assertTrue(ready.map { it.achievement.id }.containsAll(listOf("first_shield", "levels_10", "worlds_1")))
+        val list = activity.findViewById<android.view.ViewGroup>(R.id.trophies_list)
+        val first = list.getChildAt(config.achievements.indexOfFirst { it.id == "first_shield" })
+        first.findViewById<View>(R.id.trophy_claim).performClick()
+        waitUntil { "first_shield" in savedGame().claimedAchievements }
+        assertEquals(before + config.achievements.first { it.id == "first_shield" }.reward.coins, savedGame().coins)
+        passTime(0.3f)
+        assertEquals(View.GONE, first.findViewById<View>(R.id.trophy_claim).visibility)
+        assertEquals(activity.getString(R.string.trophy_claimed), first.findViewById<TextView>(R.id.trophy_reward).text.toString())
+    }
+
+    @Test
+    fun `a chest opens for every ten stars`() {
+        click(R.id.home_chest)
+        assertEquals("Collect 10 more stars to open the chest", text(R.id.message))
+        completeUpTo(5)
+        passTime(0.3f)
+        assertTrue(isVisible(R.id.home_chest_badge))
+        val before = savedGame().coins
+        click(R.id.home_chest)
+        waitUntil { savedGame().chestsOpened == 1 }
+        assertEquals(before + config.chest.coins, savedGame().coins)
+        passTime(0.3f)
+        assertFalse(isVisible(R.id.home_chest_badge))
+        assertEquals("11/20", text(R.id.home_chest_progress))
+    }
+
+    @Test
+    fun `coins are shown the same on every screen`() {
+        completeUpTo(1)
+        change { it.copy(coins = 1234) }
+        passTime(2f)
+        assertEquals("1,234", text(R.id.home_coins))
+        openMap()
+        assertEquals("1,234", text(R.id.map_coins))
+        openLevel(1)
+        click(R.id.hint_button)
+        passTime(1f)
+        assertEquals("1,234", text(R.id.hint_coins))
+    }
+
+    @Test
+    fun `a win is kept when the game is closed right after it`() {
+        openLevel(0)
+        draw(arch)
+        passTime(6.5f)
+        assertEquals(Phase.WON, session.phase)
+        controller.pause().stop().destroy()
+        waitUntil { savedProgress().starsFor(catalog.levels[0].id) == 3 }
+        assertTrue(savedGame().coins > config.startingCoins)
     }
 
     @Test
@@ -349,15 +540,32 @@ class MainActivityTest {
         passTime(0.5f)
         screenshot("${prefix}_settings")
         pressBack()
+        click(R.id.home_daily)
+        animate(0.5f)
+        screenshot("${prefix}_daily")
+        pressBack()
+        click(R.id.home_trophies)
+        animate(0.3f)
+        screenshot("${prefix}_trophies")
+        assertTrue(activity.findViewById<View>(R.id.trophies_done).height > 0)
+        pressBack()
+        completeUpTo(1)
         openMap()
         screenshot("${prefix}_map")
-        openLevel(0)
+        openLevel(1)
         assertTrue(gameView.topInset in 1 until gameView.height / 4)
         screenshot("${prefix}_game")
+        click(R.id.hint_button)
+        animate(0.3f)
+        screenshot("${prefix}_hint")
+        pressBack()
+        pressBack()
+        pressBack()
+        openLevel(0)
         draw(arch)
         passTime(9.5f)
         assertEquals(Phase.WON, session.phase)
-        animate(0.9f)
+        animate(2.5f)
         screenshot("${prefix}_won")
     }
 
@@ -387,13 +595,24 @@ class MainActivityTest {
     private fun node(index: Int) = worldMap.findNode(catalog.levels[index].id) as LevelNodeView
 
     private fun completeUpTo(count: Int) {
-        runBlocking {
-            for (i in 0 until count) app.progressStore.recordWin(catalog.levels[i].id, 1 + (i * 2 + 2) % 3).join()
-        }
+        for (i in 0 until count) win(catalog.levels[i].id, 1 + (i * 2 + 2) % 3)
         waitUntil { node(count - 1).contentDescription.contains("completed") }
     }
 
-    private fun savedProgress(): Progress = runBlocking { app.progressStore.progress.first() }
+    private var wins = 0
+
+    private fun win(level: String, stars: Int) = runBlocking {
+        app.saveStore.change { economy.win(it, level, stars, "test win ${wins++}", today) }.await()
+    }
+
+    private fun change(edit: (SaveData) -> SaveData) {
+        runBlocking { app.saveStore.change { com.pawshield.core.economy.Transaction(edit(it), Unit) }.await() }
+        passTime(0.2f)
+    }
+
+    private fun savedGame(): SaveData = runBlocking { app.saveStore.save.first() }
+
+    private fun savedProgress() = savedGame().progress
 
     /** Saving happens on real background threads, which the test clock does not control. */
     private fun waitUntil(condition: () -> Boolean) {

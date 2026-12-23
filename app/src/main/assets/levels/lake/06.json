@@ -1,5 +1,11 @@
 {
   "name": "Twin Islands",
+  "solution": [
+    { "x": 1.55, "y": 11.8 },
+    { "x": 1.55, "y": 9.7 },
+    { "x": 8.45, "y": 9.7 },
+    { "x": 8.45, "y": 11.8 }
+  ],
   "surviveSeconds": 9,
   "ink": 16.5,
   "starInk": 13.5,

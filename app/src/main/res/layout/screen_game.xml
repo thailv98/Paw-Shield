@@ -68,24 +68,70 @@
                 android:src="@drawable/ic_restart" />
         </LinearLayout>
 
+        <!-- The hint button keeps to the corner; the tips stay centred beside it. -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
+
         <TextView
             android:id="@+id/hint"
             style="@style/Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginStart="24dp"
-            android:layout_marginEnd="24dp"
+            android:layout_marginStart="62dp"
+            android:layout_marginEnd="62dp"
             android:background="@drawable/pill"
             android:paddingStart="22dp"
             android:paddingTop="12dp"
             android:paddingEnd="22dp"
             android:paddingBottom="12dp"
             tools:text="Draw a line" />
+
+            <LinearLayout
+                android:id="@+id/hint_cell"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:clipChildren="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageButton
+                    android:id="@+id/hint_button"
+                    style="@style/IconButton"
+                    android:contentDescription="@string/hint"
+                    android:src="@drawable/ic_hint" />
+
+                <TextView
+                    android:id="@+id/hint_price"
+                    style="@style/Text.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-8dp"
+                    android:background="@drawable/pill"
+                    android:drawableStart="@drawable/ic_coin_small"
+                    android:drawablePadding="3dp"
+                    android:gravity="center_vertical"
+                    android:importantForAccessibility="no"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="8dp"
+                    android:textSize="12sp"
+                    tools:text="50" />
+            </LinearLayout>
+        </FrameLayout>
     </LinearLayout>
 
     <include
         android:id="@+id/overlay"
         layout="@layout/panel_result"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/hint_panel"
+        layout="@layout/panel_hint"
         android:visibility="gone" />
 </FrameLayout>

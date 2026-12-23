@@ -1,5 +1,11 @@
 {
   "name": "Snowball Fight",
+  "solution": [
+    { "x": 3.6, "y": 12.8 },
+    { "x": 4, "y": 11.3 },
+    { "x": 6, "y": 11.3 },
+    { "x": 6.4, "y": 12.8 }
+  ],
   "surviveSeconds": 11,
   "ink": 7.5,
   "starInk": 6.5,

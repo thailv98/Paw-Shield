@@ -9,6 +9,7 @@ import com.pawshield.core.game.TipState
 import com.pawshield.core.geometry.Vec
 import com.pawshield.core.level.HiveDef
 import com.pawshield.core.level.Level
+import com.pawshield.core.level.LinePoint
 import com.pawshield.core.level.PieceDef
 import com.pawshield.core.level.PuppyDef
 import org.junit.Assert.assertEquals
@@ -23,6 +24,7 @@ class GameSessionTest {
 
     private val level = Level(
         name = "test",
+        solution = listOf(LinePoint(4f, 12.8f), LinePoint(4f, 11.4f), LinePoint(6f, 11.4f), LinePoint(6f, 12.8f)),
         surviveSeconds = 5f,
         ink = 6f,
         puppies = listOf(PuppyDef(5f, 12.5f)),

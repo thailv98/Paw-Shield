@@ -1,5 +1,11 @@
 {
   "name": "Ice Block",
+  "solution": [
+    { "x": 3.85, "y": 12 },
+    { "x": 3.85, "y": 9.7 },
+    { "x": 6.15, "y": 9.7 },
+    { "x": 6.15, "y": 12 }
+  ],
   "surviveSeconds": 10,
   "ink": 10.5,
   "starInk": 8.5,

@@ -1,6 +1,12 @@
 {
   "name": "Stepping Stones",
   "hint": "Hook the shield over the edge",
+  "solution": [
+    { "x": 3.75, "y": 11.8 },
+    { "x": 3.75, "y": 9.2 },
+    { "x": 6.25, "y": 9.2 },
+    { "x": 6.25, "y": 11.8 }
+  ],
   "surviveSeconds": 8,
   "ink": 12.5,
   "starInk": 9.5,

@@ -1,6 +1,10 @@
 {
   "name": "Hole in the Roof",
   "hint": "Not much ink: patch the roof",
+  "solution": [
+    { "x": 3.3, "y": 8.5 },
+    { "x": 6.7, "y": 8.5 }
+  ],
   "surviveSeconds": 10,
   "ink": 4.5,
   "starInk": 4.0,

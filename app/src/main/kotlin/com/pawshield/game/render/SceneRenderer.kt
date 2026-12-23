@@ -1,6 +1,7 @@
 package com.pawshield.game.render
 
 import android.graphics.Canvas
+import android.graphics.DashPathEffect
 import android.graphics.LinearGradient
 import android.graphics.Path
 import android.graphics.RadialGradient
@@ -41,8 +42,20 @@ class SceneRenderer(
     private val liquids = level.hazards.filter { it.kind == HazardKind.WATER }
     private val puppies = session.puppies.indices.map { PuppyAnimator.forIndex(it) }
     private val hiveAnger = FloatArray(level.hives.size)
-    private val demo = level.demo.map { Vec(it.x, it.y) }
+    /** The solution, shown as a line to trace: from the start on teaching levels, otherwise once a hint is used. */
+    var showsGuide = level.showSolution
+        set(value) {
+            if (value && !field) guideSince = 0f
+            field = value
+        }
+    private val guide = level.solution.map { Vec(it.x, it.y) }
+    private val guidePath = Path().apply {
+        moveTo(guide[0].x, guide[0].y)
+        for (point in guide.drop(1)) lineTo(point.x, point.y)
+    }
+    private var guideSince = 10f
     private val linePath = Path()
+    private val guideDashes = DashPathEffect(floatArrayOf(0.25f, 0.18f), 0f)
     private var pathOwner: ShieldLine? = null
     private val waterPath = Path()
 
@@ -88,6 +101,7 @@ class SceneRenderer(
 
     fun update(seconds: Float) {
         time += seconds
+        guideSince += seconds
         for (i in hiveAnger.indices) hiveAnger[i] *= exp(-6 * seconds)
         for (i in puppies.indices) {
             val body = session.puppies[i].body
@@ -263,10 +277,8 @@ class SceneRenderer(
             return
         }
         val points = session.strokePoints
-        if (points.isEmpty()) {
-            if (session.phase == Phase.DRAWING && demo.size > 1) drawDemo(canvas)
-            return
-        }
+        if (showsGuide && session.phase == Phase.DRAWING) drawGuide(canvas, animate = points.isEmpty())
+        if (points.isEmpty()) return
         pathOwner = null
         tracePath(points)
         drawInk(canvas, 0f)
@@ -333,8 +345,18 @@ class SceneRenderer(
         }
     }
 
-    /** Shows a newcomer what to do: a ghost paw draws the example line over and over. */
-    private fun drawDemo(canvas: Canvas) {
+    /** A dashed line to trace and, until drawing starts, a ghost paw that draws it over and over. */
+    private fun drawGuide(canvas: Canvas, animate: Boolean) {
+        val thickness = session.config.lineThickness
+        // Appears with a flash, so that it is clear what the hint bought.
+        val flash = exp(-3 * guideSince)
+        canvas.drawPath(guidePath, brush.stroke(withAlpha(-1, 0.55f + 0.4f * flash), thickness * (1.5f + flash)))
+        val dashes = brush.stroke(withAlpha(Palette.line, 0.6f), thickness * 0.6f)
+        dashes.pathEffect = guideDashes
+        canvas.drawPath(guidePath, dashes)
+        dashes.pathEffect = null
+        if (!animate) return
+        val demo = guide
         var total = 0f
         for (i in 1 until demo.size) total += demo[i - 1].distanceTo(demo[i])
         val cycle = time % DEMO_SECONDS / DEMO_SECONDS

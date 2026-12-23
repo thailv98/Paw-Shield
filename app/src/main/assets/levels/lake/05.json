@@ -1,6 +1,12 @@
 {
   "name": "Crate Dock",
   "hint": "Crates can be pushed",
+  "solution": [
+    { "x": 3.7, "y": 11.8 },
+    { "x": 3.7, "y": 9.5 },
+    { "x": 6.3, "y": 9.5 },
+    { "x": 6.3, "y": 11.8 }
+  ],
   "surviveSeconds": 8,
   "ink": 12.0,
   "starInk": 9.0,

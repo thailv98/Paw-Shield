@@ -1,5 +1,11 @@
 {
   "name": "Frosty Friends",
+  "solution": [
+    { "x": 2.5, "y": 12.8 },
+    { "x": 2.5, "y": 11.2 },
+    { "x": 7.5, "y": 11.2 },
+    { "x": 7.5, "y": 12.8 }
+  ],
   "surviveSeconds": 11,
   "ink": 11.5,
   "starInk": 10.0,

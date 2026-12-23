@@ -1,6 +1,10 @@
 {
   "name": "The Pit",
   "hint": "Close the lid",
+  "solution": [
+    { "x": 2.7, "y": 9.8 },
+    { "x": 7.3, "y": 9.8 }
+  ],
   "surviveSeconds": 7,
   "ink": 9.0,
   "starInk": 6.5,

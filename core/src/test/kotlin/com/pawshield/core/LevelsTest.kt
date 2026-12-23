@@ -6,35 +6,49 @@ import com.pawshield.core.game.LossReason
 import com.pawshield.core.game.Phase
 import com.pawshield.core.geometry.Vec
 import com.pawshield.core.level.Level
-import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
 
-/** Plays every shipped level with a known answer (solutions.json) and with a useless line. */
+/** Plays every shipped level with its solution and with a useless line. */
 class LevelsTest {
     private val levels = testLevels()
     private val catalog = levels.catalog
 
-    private val solutions: Map<String, List<Vec>> =
-        Json.decodeFromString<Map<String, List<List<Float>>>>(
-            checkNotNull(javaClass.getResource("/solutions.json")).readText(),
-        ).mapValues { (_, points) -> points.map { (x, y) -> Vec(x, y) } }
+    private fun solutionOf(id: String) = levels.load(id).solution.map { Vec(it.x, it.y) }
 
     @Test
-    fun `there are five worlds of ten levels and each has a known answer`() {
+    fun `there are five worlds of ten levels`() {
         assertEquals(List(5) { 10 }, catalog.worlds.map { it.levels.size })
-        assertEquals(catalog.levels.map { it.id }.toSet(), solutions.keys)
     }
 
     @Test
     fun `every level can be won with three stars`() {
         val tooHard = checkAll { id ->
-            val stars = SEEDS.map { play(id, solutions.getValue(id), it).rating?.stars ?: 0 }
+            val stars = SEEDS.map { play(id, solutionOf(id), it).rating?.stars ?: 0 }
             "$stars".takeIf { stars.count { it == 3 } < SEEDS.count() * 0.8 }
         }
         assertTrue(tooHard.joinToString("\n"), tooHard.isEmpty())
+    }
+
+    @Test
+    fun `every level forgives a shaky hand`() {
+        val tooStrict = checkAll { id ->
+            val solution = solutionOf(id)
+            val wins = SEEDS.count { seed ->
+                val random = Random(seed * 77)
+                fun jitter(amount: Float) = (random.nextFloat() * 2 - 1) * amount
+                val shiftX = jitter(0.12f)
+                val shiftY = jitter(0.08f)
+                val line = solution.map { Vec(it.x + shiftX + jitter(0.1f), it.y + shiftY + jitter(0.1f)) }
+                // A line that starts inside something is refused, as on screen: that counts as a miss.
+                val session = GameSession(levels.load(id), random = Random(seed))
+                session.draw(line) && session.apply { run(level.surviveSeconds + 1) }.phase == Phase.WON
+            }
+            "won only $wins times".takeIf { wins < SEEDS.count() / 2 }
+        }
+        assertTrue(tooStrict.joinToString("\n"), tooStrict.isEmpty())
     }
 
     @Test

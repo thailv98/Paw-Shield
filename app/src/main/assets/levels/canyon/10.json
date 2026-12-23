@@ -1,9 +1,15 @@
 {
   "name": "Canyon Siege",
+  "solution": [
+    { "x": 3.75, "y": 11.4 },
+    { "x": 3.75, "y": 8.8 },
+    { "x": 6.25, "y": 8.8 },
+    { "x": 6.25, "y": 11.4 }
+  ],
   "surviveSeconds": 11,
   "ink": 10.5,
   "starInk": 9.5,
-  "beeSpeed": 1.1,
+  "beeSpeed": 1.05,
   "puppies": [
     { "x": 5, "y": 9.5 }
   ],

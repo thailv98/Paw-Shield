@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A trophy cup. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M5,5.2h-1a3,3 0,0 0,3.6 4.4 M19,5.2h1a3,3 0,0 1,-3.6 4.4"
+        android:strokeColor="@color/ink"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="#FFC93C"
+        android:pathData="M6.5,3h11v4.5a5.5,5.5 0,0 1,-11 0z"
+        android:strokeColor="@color/ink"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="@color/ink"
+        android:pathData="M10.8,12.8h2.4v3.6h-2.4z" />
+    <path
+        android:fillColor="#A9643A"
+        android:pathData="M7.2,16.6h9.6a0.8,0.8 0,0 1,0.8 0.8v3.1h-11.2v-3.1a0.8,0.8 0,0 1,0.8 -0.8z"
+        android:strokeColor="@color/ink"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M9,5v2.6a3,3 0,0 0,1.3 2.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+</vector>

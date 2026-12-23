@@ -1,6 +1,12 @@
 {
   "name": "Thin Ice",
   "hint": "Everything slides on ice",
+  "solution": [
+    { "x": 3.9, "y": 12.8 },
+    { "x": 3.9, "y": 11.2 },
+    { "x": 6.1, "y": 11.2 },
+    { "x": 6.1, "y": 12.8 }
+  ],
   "surviveSeconds": 10,
   "ink": 8.5,
   "starInk": 6.5,

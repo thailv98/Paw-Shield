@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A treasure chest. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#C9803F"
+        android:pathData="M3.5,11h17v8.4a1.1,1.1 0,0 1,-1.1 1.1h-14.8a1.1,1.1 0,0 1,-1.1 -1.1z"
+        android:strokeColor="@color/ink"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.5" />
+    <path
+        android:fillColor="#E5A563"
+        android:pathData="M3.5,11v-2.4a4.6,4.6 0,0 1,4.6 -4.6h7.8a4.6,4.6 0,0 1,4.6 4.6v2.4z"
+        android:strokeColor="@color/ink"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M7.5,4.3v16 M16.5,4.3v16"
+        android:strokeColor="#8A4C2A"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:fillColor="#FFC93C"
+        android:pathData="M10.3,9.6h3.4v4.2h-3.4z"
+        android:strokeColor="@color/ink"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+</vector>

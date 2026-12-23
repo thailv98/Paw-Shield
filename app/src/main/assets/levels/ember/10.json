@@ -1,6 +1,12 @@
 {
   "name": "The Queen's Swarm",
   "hint": "The last stand",
+  "solution": [
+    { "x": 3.45, "y": 9.8 },
+    { "x": 3.45, "y": 7.4 },
+    { "x": 6.55, "y": 7.4 },
+    { "x": 6.55, "y": 9.8 }
+  ],
   "surviveSeconds": 15,
   "ink": 10.5,
   "starInk": 9.5,

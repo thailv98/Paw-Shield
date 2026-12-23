@@ -1,5 +1,11 @@
 {
   "name": "Tree Stump",
+  "solution": [
+    { "x": 3.8, "y": 12.8 },
+    { "x": 3.8, "y": 10.5 },
+    { "x": 6.2, "y": 10.5 },
+    { "x": 6.2, "y": 12.8 }
+  ],
   "surviveSeconds": 7,
   "ink": 13.5,
   "starInk": 9.5,

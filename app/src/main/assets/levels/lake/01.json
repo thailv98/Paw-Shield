@@ -1,6 +1,13 @@
 {
   "name": "Over the Water",
   "hint": "Catch the puppy before it gets wet",
+  "solution": [
+    { "x": 2.2, "y": 10.8 },
+    { "x": 7.8, "y": 10.8 },
+    { "x": 6.3, "y": 8.7 },
+    { "x": 3.7, "y": 8.7 },
+    { "x": 2.4, "y": 10.5 }
+  ],
   "surviveSeconds": 8,
   "ink": 20.0,
   "starInk": 16.0,

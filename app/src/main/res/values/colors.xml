@@ -11,4 +11,5 @@
     <color name="scrim">#A6241C33</color>
     <color name="track">#DDD0BC</color>
     <color name="star">#FFC93C</color>
+    <color name="alert">#E94B5B</color>
 </resources>

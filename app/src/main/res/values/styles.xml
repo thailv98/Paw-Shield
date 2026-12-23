@@ -44,6 +44,35 @@
         <item name="android:background">@drawable/button_primary</item>
     </style>
 
+    <!-- A rounded label with an icon, such as the coin and star counters. -->
+    <style name="Pill" parent="Text">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">@drawable/pill</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Pill.Coins">
+        <item name="android:drawableStart">@drawable/ic_coin</item>
+    </style>
+
+    <style name="Pill.Stars">
+        <item name="android:drawableStart">@drawable/ic_star</item>
+    </style>
+
+    <style name="Badge" parent="">
+        <item name="android:layout_width">18dp</item>
+        <item name="android:layout_height">18dp</item>
+        <item name="android:layout_gravity">top|end</item>
+        <item name="android:background">@drawable/badge</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
     <style name="IconButton" parent="">
         <item name="android:layout_width">54dp</item>
         <item name="android:layout_height">56dp</item>
@@ -51,6 +80,18 @@
         <item name="android:paddingBottom">4dp</item>
         <item name="android:scaleType">center</item>
         <item name="android:stateListAnimator">@animator/button_press</item>
+    </style>
+
+    <style name="IconButton.Small">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">46dp</item>
+    </style>
+
+    <!-- Holds an icon button with a badge on its corner. -->
+    <style name="RewardButton" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:clipChildren">false</item>
     </style>
 
     <!-- One icon with a caption in the row at the bottom of a panel. -->

@@ -21,6 +21,16 @@
         android:visibility="gone" />
 
     <include
+        android:id="@+id/daily_panel"
+        layout="@layout/panel_daily"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/trophies_panel"
+        layout="@layout/panel_trophies"
+        android:visibility="gone" />
+
+    <include
         android:id="@+id/settings_panel"
         layout="@layout/panel_settings"
         android:visibility="gone" />

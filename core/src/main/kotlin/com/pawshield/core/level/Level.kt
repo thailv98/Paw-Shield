@@ -16,8 +16,10 @@ import kotlinx.serialization.json.Json
 data class Level(
     val name: String,
     val hint: String = "",
-    /** Points of an example line that is shown to a new player until they start drawing. */
-    val demo: List<DemoPoint> = emptyList(),
+    /** A line that wins with three stars. Hints show it, and tests play every level with it. */
+    val solution: List<LinePoint>,
+    /** Shows the solution right away and for free, to teach how the game works. */
+    val showSolution: Boolean = false,
     /** How long the puppies must stay safe once the line has been drawn. */
     val surviveSeconds: Float,
     /** Longest line the player may draw, in metres. */
@@ -40,6 +42,7 @@ data class Level(
         require(starInk > 0 && starInk <= ink) { "$name: starInk must be between 0 and ink" }
         require(beeSpeed > 0) { "$name: beeSpeed must be positive" }
         require(friction >= 0) { "$name: friction must not be negative" }
+        require(solution.size > 1) { "$name: solution must be a line" }
         require(puppies.isNotEmpty()) { "$name: needs a puppy" }
         require(hives.isNotEmpty()) { "$name: needs a hive" }
     }
@@ -53,7 +56,7 @@ data class Level(
 }
 
 @Serializable
-data class DemoPoint(val x: Float, val y: Float)
+data class LinePoint(val x: Float, val y: Float)
 
 @Serializable
 data class PuppyDef(val x: Float, val y: Float)

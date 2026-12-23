@@ -1,0 +1,40 @@
+{
+  "startingCoins": 60,
+  "firstWinCoins": 20,
+  "firstWinCoinsPerWorld": 5,
+  "coinsPerStar": 10,
+  "perfectBonus": 15,
+  "worldBonus": { "coins": 100, "hints": 1 },
+  "replayCoins": 5,
+  "replayRewardsPerDay": 10,
+  "hintCost": 50,
+  "freeHintAfterLosses": 3,
+  "daily": [
+    { "coins": 20 },
+    { "coins": 30 },
+    { "coins": 40 },
+    { "coins": 25, "hints": 1 },
+    { "coins": 60 },
+    { "coins": 80 },
+    { "coins": 150, "hints": 1 }
+  ],
+  "starsPerChest": 10,
+  "chest": { "coins": 40 },
+  "achievements": [
+    { "id": "first_shield", "title": "First Shield", "description": "Win your first level", "metric": "levels", "target": 1, "reward": { "coins": 20 } },
+    { "id": "levels_10", "title": "Bee Bouncer", "description": "Complete 10 levels", "metric": "levels", "target": 10, "reward": { "coins": 50 } },
+    { "id": "levels_25", "title": "Guardian", "description": "Complete 25 levels", "metric": "levels", "target": 25, "reward": { "coins": 100, "hints": 1 } },
+    { "id": "levels_50", "title": "Legend of the Hive", "description": "Complete all 50 levels", "metric": "levels", "target": 50, "reward": { "coins": 300, "hints": 2 } },
+    { "id": "stars_30", "title": "Star Gazer", "description": "Collect 30 stars", "metric": "stars", "target": 30, "reward": { "coins": 50 } },
+    { "id": "stars_75", "title": "Star Catcher", "description": "Collect 75 stars", "metric": "stars", "target": 75, "reward": { "coins": 120 } },
+    { "id": "stars_150", "title": "Constellation", "description": "Collect all 150 stars", "metric": "stars", "target": 150, "reward": { "coins": 400, "hints": 2 } },
+    { "id": "perfect_5", "title": "Not a Scratch", "description": "Win 5 levels with three stars", "metric": "perfect", "target": 5, "reward": { "coins": 40 } },
+    { "id": "perfect_25", "title": "Flawless", "description": "Win 25 levels with three stars", "metric": "perfect", "target": 25, "reward": { "coins": 150, "hints": 1 } },
+    { "id": "worlds_1", "title": "Explorer", "description": "Complete a whole world", "metric": "worlds", "target": 1, "reward": { "coins": 60 } },
+    { "id": "worlds_3", "title": "Globetrotter", "description": "Complete three worlds", "metric": "worlds", "target": 3, "reward": { "coins": 150 } },
+    { "id": "replays_10", "title": "Practice Makes Perfect", "description": "Win a completed level again 10 times", "metric": "replays", "target": 10, "reward": { "coins": 50 } },
+    { "id": "hints_1", "title": "Bright Idea", "description": "Use a hint", "metric": "hints", "target": 1, "reward": { "coins": 15 } },
+    { "id": "daily_7", "title": "Loyal Friend", "description": "Claim 7 daily rewards", "metric": "daily", "target": 7, "reward": { "coins": 100, "hints": 1 } },
+    { "id": "coins_1000", "title": "Piggy Bank", "description": "Earn 1000 coins", "metric": "coins", "target": 1000, "reward": { "coins": 100 } }
+  ]
+}

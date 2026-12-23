@@ -30,9 +30,26 @@
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:gravity="start"
+            android:autoSizeMaxTextSize="24sp"
+            android:autoSizeMinTextSize="16sp"
+            android:autoSizeTextType="uniform"
+            android:ellipsize="end"
             android:maxLines="1"
             android:text="@string/world_map"
-            android:textSize="24sp" />
+            android:textSize="24sp"
+            tools:targetApi="o" />
+
+        <com.pawshield.game.ui.CoinsView
+            android:id="@+id/map_coins"
+            style="@style/Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:drawableStart="@drawable/ic_coin"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
+            android:textStyle="bold"
+            tools:text="1,250" />
 
         <TextView
             android:id="@+id/map_stars"

@@ -1,14 +1,18 @@
 package com.pawshield.game.play
 
+import android.animation.ValueAnimator
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import android.widget.Button
 import android.widget.TextView
+import com.pawshield.core.economy.WinReward
 import com.pawshield.core.game.LossReason
 import com.pawshield.core.game.StarRating
 import com.pawshield.game.R
 import com.pawshield.game.audio.Feedback
 import com.pawshield.game.audio.Sound
 import com.pawshield.game.render.Mood
+import com.pawshield.game.ui.CoinsView
 import com.pawshield.game.ui.PuppyView
 import com.pawshield.game.ui.StarsView
 import com.pawshield.game.ui.popIn
@@ -22,6 +26,11 @@ class ResultPanel(private val root: View, private val feedback: Feedback) {
     private val message: TextView = root.findViewById(R.id.overlay_message)
     private val tip: TextView = root.findViewById(R.id.overlay_tip)
     private val primary: Button = root.findViewById(R.id.overlay_primary)
+    private val reward: View = root.findViewById(R.id.overlay_reward)
+    private val rewardLines: TextView = root.findViewById(R.id.overlay_reward_lines)
+    private val rewardTotal: TextView = root.findViewById(R.id.overlay_reward_total)
+    private val coins: CoinsView = root.findViewById(R.id.overlay_coins)
+    private var counter: ValueAnimator? = null
 
     var isOpen = false
         private set
@@ -52,6 +61,18 @@ class ResultPanel(private val root: View, private val feedback: Feedback) {
         stars.show(rating.stars)
     }
 
+    private fun ValueAnimator.doOnEnd(action: () -> Unit) = addListener(object : android.animation.AnimatorListenerAdapter() {
+        private var cancelled = false
+
+        override fun onAnimationCancel(animation: android.animation.Animator) {
+            cancelled = true
+        }
+
+        override fun onAnimationEnd(animation: android.animation.Animator) {
+            if (!cancelled) action()
+        }
+    })
+
     fun showLost(reason: LossReason?, onRetry: () -> Unit) {
         val (what, advice) = when (reason) {
             LossReason.HAZARD -> R.string.lost_hazard to R.string.lost_hazard_tip
@@ -66,9 +87,52 @@ class ResultPanel(private val root: View, private val feedback: Feedback) {
         open()
     }
 
+    /** Shows what a win paid: the lines, then the total counting up and landing in the balance. */
+    fun showReward(won: WinReward, balanceBefore: Int) {
+        if (won.isDuplicate) return
+        val context = root.context
+        val lines = buildList {
+            if (won.firstWin > 0) add(context.getString(R.string.reward_level, won.firstWin))
+            if (won.starCoins > 0) add(context.getString(R.string.reward_stars, won.starCoins))
+            if (won.perfect > 0) add(context.getString(R.string.reward_perfect, won.perfect))
+            if (won.world.coins > 0) add(context.getString(R.string.reward_world, won.world.coins))
+            if (won.replay > 0) add(context.getString(R.string.reward_replay, won.replay))
+            if (won.isReplay && won.replay == 0) add(context.getString(R.string.reward_replay_spent))
+            val hints = won.total.hints
+            if (hints > 0) add(context.getString(R.string.reward_hints, context.resources.getQuantityString(R.plurals.free_hints, hints, hints)))
+            won.achievements.forEach { add(context.getString(R.string.trophy_unlocked, it.title)) }
+        }
+        val total = won.total.coins
+        rewardLines.text = lines.joinToString("\n")
+        rewardLines.visibility = if (lines.isEmpty()) View.GONE else View.VISIBLE
+        rewardTotal.contentDescription = context.getString(
+            R.string.reward_total, context.resources.getQuantityString(R.plurals.coins, total, total),
+        )
+        coins.set(balanceBefore)
+        reward.visibility = View.VISIBLE
+        reward.alpha = 0f
+        reward.animate().alpha(1f).setDuration(200)
+        counter?.cancel()
+        counter = ValueAnimator.ofInt(0, total).apply {
+            startDelay = COUNT_DELAY_MS
+            duration = if (total == 0) 0 else (400L + total * 4L).coerceAtMost(1100L)
+            interpolator = DecelerateInterpolator()
+            addUpdateListener { rewardTotal.text = context.getString(R.string.plus, it.animatedValue as Int) }
+            doOnEnd {
+                if (total == 0) return@doOnEnd
+                coins.show(balanceBefore + total)
+                feedback.audio.play(Sound.COIN, 0.9f)
+                feedback.haptics.tap()
+            }
+            start()
+        }
+        rewardTotal.text = context.getString(R.string.plus, 0)
+    }
+
     fun close() {
         if (!isOpen) return
         isOpen = false
+        counter?.cancel()
         root.popOut()
     }
 
@@ -80,6 +144,8 @@ class ResultPanel(private val root: View, private val feedback: Feedback) {
 
     private fun setUp(titleText: Int, mood: Mood, rating: StarRating?, messageText: String?, tipText: String?) {
         title.setText(titleText)
+        counter?.cancel()
+        reward.visibility = View.GONE
         puppy.mood = mood
         show(R.id.overlay_stars, rating != null)
         show(R.id.overlay_goals, rating != null)
@@ -114,5 +180,10 @@ class ResultPanel(private val root: View, private val feedback: Feedback) {
 
     private fun show(id: Int, visible: Boolean) {
         root.findViewById<View>(id).visibility = if (visible) View.VISIBLE else View.GONE
+    }
+
+    private companion object {
+        /** Lets the stars land first. */
+        const val COUNT_DELAY_MS = 900L
     }
 }

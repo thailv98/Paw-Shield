@@ -1,5 +1,11 @@
 {
   "name": "Edge of the World",
+  "solution": [
+    { "x": 3.1, "y": 8.8 },
+    { "x": 3.1, "y": 7.5 },
+    { "x": 5.25, "y": 7.5 },
+    { "x": 5.25, "y": 10 }
+  ],
   "surviveSeconds": 14,
   "ink": 8.0,
   "starInk": 7.5,

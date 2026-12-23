@@ -1,5 +1,9 @@
 {
   "name": "The Valley",
+  "solution": [
+    { "x": 1.7, "y": 10.95 },
+    { "x": 8.3, "y": 10.95 }
+  ],
   "surviveSeconds": 9,
   "ink": 9.0,
   "starInk": 8.0,

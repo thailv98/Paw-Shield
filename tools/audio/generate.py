@@ -287,6 +287,19 @@ def lose():
                (.7, np.sin(sweep(260, 130, .55)) * decay(.55, 3, .03) * .45))
 
 
+def coin():
+    """A bright two-note chime, for coins landing in the wallet."""
+    ring = lambda f, g: np.sin(2 * np.pi * f * times(.35)) * decay(.35, 11) * g + np.sin(2 * np.pi * f * 2.76 * times(.35)) * decay(.35, 25) * g * .3
+    return mix((0, ring(hz(88), .5)), (.07, ring(hz(95), .6)))
+
+
+def reward():
+    """Opening a gift or a chest: a rising sparkle that lands on a warm chord."""
+    sparkle = [(i * .035, marimba(n, .4, .35)) for i, n in enumerate((72, 76, 79, 84, 88, 91))]
+    chord = [(.24, pluck(n, 1.2, .3)) for n in (60, 67, 72, 76)]
+    return mix(*sparkle, *chord, (.24, marimba(96, .8, .4)), (0, .25 * noise(.3, 3000, 9000) * decay(.3, 9, .05)))
+
+
 # --- output ------------------------------------------------------------------------------------
 
 def save(path, samples, peak, quality):
@@ -304,7 +317,7 @@ def main():
     target.mkdir(parents=True, exist_ok=True)
     for make in (menu_music, game_music):
         save(target / f"{make.__name__}.ogg", make(), .8, 3)
-    for make in (draw, buzz, release, impact, bump, sting, yelp, bark, splash, pop, star, tick, click, denied, win, lose):
+    for make in (draw, buzz, release, impact, bump, sting, yelp, bark, splash, pop, star, tick, click, denied, win, lose, coin, reward):
         save(target / f"sfx_{make.__name__}.ogg", make(), .85, 4)
 
 

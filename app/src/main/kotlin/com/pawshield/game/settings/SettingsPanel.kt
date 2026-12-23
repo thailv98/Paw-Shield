@@ -5,23 +5,21 @@ import android.widget.CompoundButton
 import android.widget.SeekBar
 import com.pawshield.game.R
 import com.pawshield.game.audio.Feedback
-import com.pawshield.game.ui.popIn
-import com.pawshield.game.ui.popOut
+import com.pawshield.game.ui.Panel
 import kotlin.math.roundToInt
 
 /**
  * Shows the settings over any screen.
  *
  * @param onPreview called while a slider moves, to hear the change
- * @param onChange called with every change that should be remembered
+ * @param onSave called with every change that should be remembered
  */
 class SettingsPanel(
-    private val root: View,
+    root: View,
     private val feedback: Feedback,
     private val onPreview: (Settings) -> Unit,
-    private val onChange: ((Settings) -> Settings) -> Unit,
-    private val onClose: () -> Unit,
-) {
+    private val onSave: ((Settings) -> Settings) -> Unit,
+) : Panel(root, root.findViewById(R.id.settings_card)) {
     private var settings = Settings()
     private val music: SeekBar = root.findViewById(R.id.setting_music)
     private val sound: SeekBar = root.findViewById(R.id.setting_sound)
@@ -29,9 +27,6 @@ class SettingsPanel(
     private val vibration: CompoundButton = root.findViewById(R.id.setting_vibration)
     private val motion: CompoundButton = root.findViewById(R.id.setting_motion)
     private var isSliding = false
-
-    var isOpen = false
-        private set
 
     init {
         slider(music) { settings, volume -> settings.copy(musicVolume = volume) }
@@ -52,18 +47,6 @@ class SettingsPanel(
         mute.isChecked = settings.muted
         vibration.isChecked = settings.vibration
         motion.isChecked = settings.reduceMotion
-    }
-
-    fun open() {
-        isOpen = true
-        root.popIn(root.findViewById(R.id.settings_card))
-    }
-
-    fun close() {
-        if (!isOpen) return
-        isOpen = false
-        root.popOut()
-        onClose()
     }
 
     private fun slider(bar: SeekBar, set: (Settings, Float) -> Settings) =
@@ -89,13 +72,13 @@ class SettingsPanel(
 
             private fun save() {
                 val chosen = volume
-                onChange { set(it, chosen) }
+                onSave { set(it, chosen) }
             }
         })
 
     /** Reacts to clicks only, as [show] changes the state too. */
     private fun switch(view: CompoundButton, set: (Settings, Boolean) -> Settings) = feedback.onTap(view) {
         val on = view.isChecked
-        onChange { set(it, on) }
+        onSave { set(it, on) }
     }
 }

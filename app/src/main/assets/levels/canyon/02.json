@@ -1,6 +1,12 @@
 {
   "name": "Rolling Stone",
   "hint": "Something heavy is about to roll down",
+  "solution": [
+    { "x": 4.4, "y": 12.8 },
+    { "x": 4.8, "y": 11.3 },
+    { "x": 6.8, "y": 11.3 },
+    { "x": 7.2, "y": 12.8 }
+  ],
   "surviveSeconds": 9,
   "ink": 8.0,
   "starInk": 6.5,

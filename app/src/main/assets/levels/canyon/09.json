@@ -1,5 +1,11 @@
 {
   "name": "Mine Shaft",
+  "solution": [
+    { "x": 2.5, "y": 5.75 },
+    { "x": 3.5, "y": 5.75 },
+    { "x": 6.4, "y": 7.25 },
+    { "x": 7.6, "y": 7.25 }
+  ],
   "surviveSeconds": 10,
   "ink": 7.5,
   "starInk": 6.5,

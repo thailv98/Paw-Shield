@@ -1,6 +1,12 @@
 {
   "name": "Hot Stones",
   "hint": "Lava is even worse than water",
+  "solution": [
+    { "x": 3.85, "y": 11.6 },
+    { "x": 3.85, "y": 9.2 },
+    { "x": 6.15, "y": 9.2 },
+    { "x": 6.15, "y": 11.6 }
+  ],
   "surviveSeconds": 11,
   "ink": 10.0,
   "starInk": 9.0,

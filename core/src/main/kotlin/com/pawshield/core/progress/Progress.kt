@@ -4,7 +4,7 @@ import com.pawshield.core.level.LevelCatalog
 import com.pawshield.core.level.World
 
 /** The best result of every completed level. */
-data class Progress(private val starsByLevel: Map<String, Int> = emptyMap()) {
+data class Progress(val starsByLevel: Map<String, Int> = emptyMap()) {
     fun starsFor(levelId: String): Int = starsByLevel[levelId] ?: 0
 
     /** Winning always gives a star, so a level without stars has not been completed. */

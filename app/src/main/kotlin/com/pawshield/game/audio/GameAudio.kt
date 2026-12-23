@@ -29,6 +29,8 @@ enum class Sound(internal val resource: Int) {
     STAR(R.raw.sfx_star),
     WIN(R.raw.sfx_win),
     LOSE(R.raw.sfx_lose),
+    COIN(R.raw.sfx_coin),
+    REWARD(R.raw.sfx_reward),
 }
 
 enum class Music(internal val resource: Int) {

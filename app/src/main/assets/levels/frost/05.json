@@ -1,6 +1,12 @@
 {
   "name": "Crevasse",
   "hint": "A flat lid slips. Give it hooks",
+  "solution": [
+    { "x": 3.25, "y": 9.8 },
+    { "x": 3.25, "y": 8.8 },
+    { "x": 6.75, "y": 8.8 },
+    { "x": 6.75, "y": 9.8 }
+  ],
   "surviveSeconds": 10,
   "ink": 8.0,
   "starInk": 7.0,

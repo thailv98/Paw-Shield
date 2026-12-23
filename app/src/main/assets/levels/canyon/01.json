@@ -1,6 +1,12 @@
 {
   "name": "Slippery Slope",
   "hint": "A shield has to stand on uneven ground too",
+  "solution": [
+    { "x": 3.4, "y": 10.8 },
+    { "x": 3.4, "y": 9.6 },
+    { "x": 5.6, "y": 9.6 },
+    { "x": 5.6, "y": 11.3 }
+  ],
   "surviveSeconds": 9,
   "ink": 8.5,
   "starInk": 6.5,

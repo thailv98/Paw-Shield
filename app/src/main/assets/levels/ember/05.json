@@ -1,6 +1,10 @@
 {
   "name": "Leaky Cave",
   "hint": "Two holes, one line",
+  "solution": [
+    { "x": 2.5, "y": 8.5 },
+    { "x": 7.5, "y": 8.5 }
+  ],
   "surviveSeconds": 12,
   "ink": 6.5,
   "starInk": 5.5,

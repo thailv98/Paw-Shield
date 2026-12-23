@@ -1,5 +1,11 @@
 {
   "name": "Waterfall Ledge",
+  "solution": [
+    { "x": 6.3, "y": 8.8 },
+    { "x": 6.3, "y": 7.3 },
+    { "x": 8.5, "y": 7.3 },
+    { "x": 8.5, "y": 8.8 }
+  ],
   "surviveSeconds": 9,
   "ink": 9.0,
   "starInk": 7.0,

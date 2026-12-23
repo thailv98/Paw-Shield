@@ -1,5 +1,9 @@
 {
   "name": "The Crucible",
+  "solution": [
+    { "x": 1.4, "y": 9.8 },
+    { "x": 8.6, "y": 9.8 }
+  ],
   "surviveSeconds": 13,
   "ink": 9.0,
   "starInk": 8.0,

@@ -1,6 +1,13 @@
 {
   "name": "Double Drop",
   "hint": "One line has to carry both",
+  "solution": [
+    { "x": 1.7, "y": 10.8 },
+    { "x": 8.3, "y": 10.8 },
+    { "x": 6.9, "y": 8.5 },
+    { "x": 3.1, "y": 8.5 },
+    { "x": 1.9, "y": 10.5 }
+  ],
   "surviveSeconds": 9,
   "ink": 21.0,
   "starInk": 19.0,

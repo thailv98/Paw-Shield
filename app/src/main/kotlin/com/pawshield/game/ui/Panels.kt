@@ -19,3 +19,26 @@ fun View.popOut() {
     animate().cancel()
     animate().alpha(0f).setDuration(120).withEndAction { visibility = View.GONE }
 }
+
+/** A card over a dimmed screen that is opened and closed, and closed by the back button. */
+open class Panel(val root: View, private val card: View) {
+    /** Called whenever the panel opens or closes. */
+    var onChange: () -> Unit = {}
+
+    var isOpen = false
+        private set
+
+    open fun open() {
+        isOpen = true
+        root.scrollTo(0, 0)
+        root.popIn(card)
+        onChange()
+    }
+
+    open fun close() {
+        if (!isOpen) return
+        isOpen = false
+        root.popOut()
+        onChange()
+    }
+}

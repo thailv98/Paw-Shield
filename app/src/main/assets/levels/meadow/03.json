@@ -1,6 +1,12 @@
 {
   "name": "Both Sides",
   "hint": "Bees come from the left and the right",
+  "solution": [
+    { "x": 3.9, "y": 10.5 },
+    { "x": 3.9, "y": 9 },
+    { "x": 6.1, "y": 9 },
+    { "x": 6.1, "y": 10.5 }
+  ],
   "surviveSeconds": 7,
   "ink": 11.5,
   "starInk": 7.5,
