@@ -6,13 +6,21 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
-import android.graphics.Typeface
+import android.graphics.Path
 import android.view.View
+import android.view.animation.OvershootInterpolator
 import android.widget.Button
 import com.pawshield.core.game.StarRating
 import com.pawshield.core.level.LevelIcon
 import com.pawshield.core.progress.LevelState
 import com.pawshield.game.R
+import com.pawshield.game.render.Brush
+import com.pawshield.game.render.Palette
+import com.pawshield.game.render.darker
+import com.pawshield.game.render.layer
+import com.pawshield.game.render.lighter
+import com.pawshield.game.render.withAlpha
+import com.pawshield.game.ui.Fonts
 
 /** One stop on the map: an icon on a disc, the level number and the stars earned so far. */
 @SuppressLint("ViewConstructor")
@@ -23,24 +31,19 @@ class LevelNodeView(
     private val accentColor: Int,
 ) : View(context) {
     private val density = resources.displayMetrics.density
-    private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = context.getColor(R.color.ink)
-        style = Paint.Style.STROKE
-        strokeWidth = 2.5f
-    }
+    private val brush = Brush()
+    private val star = Path()
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = context.getColor(R.color.panel)
         textAlign = Paint.Align.CENTER
-        textSize = 13f
-        typeface = Typeface.DEFAULT_BOLD
+        textSize = 15f
+        typeface = Fonts.title(this@LevelNodeView)
     }
     private val iconImage = context.getDrawable(icon.drawable)!!.mutate()
     private val lockImage = context.getDrawable(R.drawable.ic_lock)!!.mutate()
-    private val starImage = context.getDrawable(R.drawable.ic_star)!!.mutate()
-    private val emptyStarImage = context.getDrawable(R.drawable.ic_star_empty)!!.mutate()
 
-    private var state = LevelState.LOCKED
+    var state = LevelState.LOCKED
+        private set
     private var stars = 0
     private var isCurrent = false
 
@@ -67,7 +70,6 @@ class LevelNodeView(
         this.state = state
         this.stars = stars
         this.isCurrent = isCurrent
-        isEnabled = state != LevelState.LOCKED
         contentDescription = when (state) {
             LevelState.LOCKED -> context.getString(R.string.level_locked, number)
             LevelState.OPEN -> context.getString(R.string.level_open, number)
@@ -107,52 +109,67 @@ class LevelNodeView(
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) =
         setMeasuredDimension((WIDTH_DP * density).toInt(), (HEIGHT_DP * density).toInt())
 
-    override fun onDraw(canvas: Canvas) {
-        canvas.save()
-        canvas.scale(density, density)
-        if (isCurrent) {
-            fill.color = accentColor
-            fill.alpha = 130
-            canvas.drawCircle(CENTER_X, DISC_CENTER_DP, RADIUS + 5 + 5 * pulseSize, fill)
+    override fun onDraw(canvas: Canvas) = canvas.layer {
+        // Not the canvas's own density, which is something else.
+        val dp = this@LevelNodeView.density
+        scale(dp, dp)
+        if (isCurrent) drawCircle(CENTER_X, DISC_CENTER_DP, RADIUS + 6 + 5 * pulseSize, brush.fill(withAlpha(-1, 0.75f - 0.3f * pulseSize)))
+        val face = when {
+            state == LevelState.LOCKED -> LOCKED
+            state == LevelState.OPEN -> Palette.cream
+            stars == StarRating.MAX_STARS -> Palette.star
+            else -> accentColor
         }
-        fill.color = when (state) {
-            LevelState.LOCKED -> context.getColor(R.color.locked)
-            LevelState.OPEN -> context.getColor(R.color.panel)
-            LevelState.COMPLETED -> accentColor
-        }
-        canvas.drawCircle(CENTER_X, DISC_CENTER_DP, RADIUS, fill)
-        canvas.drawCircle(CENTER_X, DISC_CENTER_DP, RADIUS, outline)
+        // A thick button, like those of the menus. Locked ones lie flat.
+        val height = if (state == LevelState.LOCKED) 0f else 5f
+        drawCircle(CENTER_X, DISC_CENTER_DP + height, RADIUS, brush.fill(Palette.ink))
+        drawCircle(CENTER_X, DISC_CENTER_DP + height, RADIUS - 3, brush.fill(darker(face, 0.28f)))
+        drawCircle(CENTER_X, DISC_CENTER_DP, RADIUS, brush.fill(Palette.ink))
+        drawCircle(CENTER_X, DISC_CENTER_DP, RADIUS - 3, brush.fill(lighter(face, 0.6f)))
+        drawCircle(CENTER_X, DISC_CENTER_DP + 1.5f, RADIUS - 4.5f, brush.fill(face))
 
         val image = if (state == LevelState.LOCKED) lockImage else iconImage
-        image.setBounds(-16, -16, 16, 16)
-        drawAt(canvas, CENTER_X, DISC_CENTER_DP) { image.draw(canvas) }
+        val size = if (state == LevelState.LOCKED) 13 else 17
+        image.setBounds(-size, -size, size, size)
+        layer {
+            translate(CENTER_X, DISC_CENTER_DP)
+            image.draw(this)
+        }
 
-        fill.color = context.getColor(R.color.ink)
-        canvas.drawCircle(CENTER_X - 23, DISC_CENTER_DP - 23, 11.5f, fill)
-        canvas.drawText(number.toString(), CENTER_X - 23, DISC_CENTER_DP - 18.5f, text)
+        drawCircle(CENTER_X - 24, DISC_CENTER_DP - 23, 13f, brush.fill(Palette.ink))
+        drawText(number.toString(), CENTER_X - 24, DISC_CENTER_DP - 17.6f, text)
 
         if (state == LevelState.COMPLETED) {
             for (i in 0 until StarRating.MAX_STARS) {
-                val star = if (i < stars) starImage else emptyStarImage
-                star.setBounds(-10, -10, 10, 10)
                 val offset = i - (StarRating.MAX_STARS - 1) / 2f
-                drawAt(canvas, CENTER_X + offset * 20, DISC_CENTER_DP + RADIUS + 13) { star.draw(canvas) }
+                val y = DISC_CENTER_DP + RADIUS + if (offset == 0f) 12f else 8f
+                brush.starPath(star, CENTER_X + offset * 20, y, 9.5f)
+                drawPath(star, brush.stroke(Palette.ink, 5f))
+                drawPath(star, brush.fill(if (i < stars) Palette.star else LOCKED))
             }
         }
-        canvas.restore()
     }
 
-    private inline fun drawAt(canvas: Canvas, x: Float, y: Float, draw: () -> Unit) {
-        canvas.save()
-        canvas.translate(x, y)
-        draw()
-        canvas.restore()
+    /** Springs up, for a level that has just been unlocked. */
+    fun pop() {
+        scaleX = 0.3f
+        scaleY = 0.3f
+        animate().scaleX(1f).scaleY(1f).setStartDelay(350).setDuration(600).setInterpolator(OvershootInterpolator(3f))
+    }
+
+    /** Refuses. */
+    fun shake() {
+        ObjectAnimator.ofFloat(this, "translationX", 0f, 7 * density, -7 * density, 4 * density, -4 * density, 0f).apply {
+            duration = 320
+            start()
+        }
     }
 
     companion object {
         /** Distance from the top of the view to the centre of its disc. */
         const val DISC_CENTER_DP = 46f
-        private const val RADIUS = 31f
+        private const val RADIUS = 32f
+        private const val LOCKED = 0xFFBDB4C6.toInt()
         private const val WIDTH_DP = 92f
         private const val HEIGHT_DP = 106f
         private const val CENTER_X = WIDTH_DP / 2

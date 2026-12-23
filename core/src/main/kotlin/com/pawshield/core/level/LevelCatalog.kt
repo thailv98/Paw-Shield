@@ -66,10 +66,14 @@ enum class LevelIcon {
 data class WorldTheme(
     val skyTop: String,
     val skyBottom: String,
+    /** The soil. */
     val terrain: String,
+    /** What covers the soil: grass, sand or snow. */
+    val surface: String,
     val liquid: String,
     val accent: String,
     val weather: Weather = Weather.CLOUDS,
+    val scenery: Scenery = Scenery.MEADOW,
 )
 
 @Serializable
@@ -77,4 +81,14 @@ enum class Weather {
     @SerialName("clouds") CLOUDS,
     @SerialName("snow") SNOW,
     @SerialName("embers") EMBERS,
+}
+
+/** The landscape behind a world's levels. */
+@Serializable
+enum class Scenery {
+    @SerialName("meadow") MEADOW,
+    @SerialName("lake") LAKE,
+    @SerialName("canyon") CANYON,
+    @SerialName("peaks") PEAKS,
+    @SerialName("volcano") VOLCANO,
 }

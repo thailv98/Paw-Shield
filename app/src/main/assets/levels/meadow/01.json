@@ -1,6 +1,12 @@
 {
   "name": "First Shield",
   "hint": "Draw a line around the puppy to keep the bees out",
+  "demo": [
+    { "x": 3.9, "y": 12.8 },
+    { "x": 3.9, "y": 11.2 },
+    { "x": 6.1, "y": 11.2 },
+    { "x": 6.1, "y": 12.8 }
+  ],
   "surviveSeconds": 6,
   "ink": 13.0,
   "starInk": 8.5,

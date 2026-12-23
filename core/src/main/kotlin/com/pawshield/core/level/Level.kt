@@ -16,6 +16,8 @@ import kotlinx.serialization.json.Json
 data class Level(
     val name: String,
     val hint: String = "",
+    /** Points of an example line that is shown to a new player until they start drawing. */
+    val demo: List<DemoPoint> = emptyList(),
     /** How long the puppies must stay safe once the line has been drawn. */
     val surviveSeconds: Float,
     /** Longest line the player may draw, in metres. */
@@ -49,6 +51,9 @@ data class Level(
         fun parse(json: String): Level = Json.decodeFromString(json)
     }
 }
+
+@Serializable
+data class DemoPoint(val x: Float, val y: Float)
 
 @Serializable
 data class PuppyDef(val x: Float, val y: Float)

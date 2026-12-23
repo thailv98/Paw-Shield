@@ -1,10 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33000000">
-    <item>
-        <shape>
-            <solid android:color="@color/accent" />
-            <stroke android:width="2dp" android:color="@color/ink" />
-            <corners android:radius="16dp" />
-        </shape>
+<!-- A thick key: outline, side, face and a light edge. Pressed, it sinks onto its side. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:left="0dp" android:top="4dp" android:right="0dp" android:bottom="0dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/ink" />
+                    <corners android:radius="18dp" />
+                </shape>
+            </item>
+            <item android:left="2.5dp" android:top="6.5dp" android:right="2.5dp" android:bottom="2.5dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/accent_shade" />
+                    <corners android:radius="16dp" />
+                </shape>
+            </item>
+            <item android:left="2.5dp" android:top="8dp" android:right="2.5dp" android:bottom="2.5dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/accent" />
+                    <corners android:radius="15dp" />
+                </shape>
+            </item>
+        </layer-list>
     </item>
-</ripple>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/ink" />
+                    <corners android:radius="18dp" />
+                </shape>
+            </item>
+            <item android:left="2.5dp" android:top="2.5dp" android:right="2.5dp" android:bottom="2.5dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/accent_shade" />
+                    <corners android:radius="16dp" />
+                </shape>
+            </item>
+            <item android:left="2.5dp" android:top="2.5dp" android:right="2.5dp" android:bottom="7dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/accent_light" />
+                    <corners android:radius="16dp" />
+                </shape>
+            </item>
+            <item android:left="2.5dp" android:top="5dp" android:right="2.5dp" android:bottom="7dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/accent" />
+                    <corners android:radius="15dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

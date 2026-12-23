@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A thick key: outline, side, face and a light edge. Pressed, it sinks onto its side. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:left="0dp" android:top="4dp" android:right="0dp" android:bottom="0dp">
+                <shape android:shape="oval">
+                    <solid android:color="@color/ink" />
+                </shape>
+            </item>
+            <item android:left="2.5dp" android:top="6.5dp" android:right="2.5dp" android:bottom="2.5dp">
+                <shape android:shape="oval">
+                    <solid android:color="@color/panel_shade" />
+                </shape>
+            </item>
+            <item android:left="2.5dp" android:top="8dp" android:right="2.5dp" android:bottom="2.5dp">
+                <shape android:shape="oval">
+                    <solid android:color="@color/panel" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="@color/ink" />
+                </shape>
+            </item>
+            <item android:left="2.5dp" android:top="2.5dp" android:right="2.5dp" android:bottom="2.5dp">
+                <shape android:shape="oval">
+                    <solid android:color="@color/panel_shade" />
+                </shape>
+            </item>
+            <item android:left="2.5dp" android:top="2.5dp" android:right="2.5dp" android:bottom="7dp">
+                <shape android:shape="oval">
+                    <solid android:color="#FFFFFF" />
+                </shape>
+            </item>
+            <item android:left="2.5dp" android:top="5dp" android:right="2.5dp" android:bottom="7dp">
+                <shape android:shape="oval">
+                    <solid android:color="@color/panel" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

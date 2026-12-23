@@ -36,6 +36,15 @@ class ProgressTest {
     }
 
     @Test
+    fun `a new result only counts when it is better`() {
+        val progress = Progress().with(ids[0], 2)
+        assertEquals(2, progress.starsFor(ids[0]))
+        assertEquals(2, progress.with(ids[0], 1).starsFor(ids[0]))
+        assertEquals(3, progress.with(ids[0], 3).starsFor(ids[0]))
+        assertEquals(LevelState.OPEN, catalog.stateOf(ids[1], progress))
+    }
+
+    @Test
     fun `the last level has no next one`() {
         assertEquals(ids[1], catalog.next(ids[0])?.id)
         assertNull(catalog.next(ids.last()))

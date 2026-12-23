@@ -4,7 +4,7 @@ import com.pawshield.core.level.Level
 import kotlin.math.min
 
 /** Maps world metres to view pixels, keeping the whole level visible below the HUD. */
-class Viewport(val scale: Float, val offsetX: Float, val offsetY: Float) {
+data class Viewport(val scale: Float, val offsetX: Float, val offsetY: Float) {
     fun toWorldX(px: Float) = (px - offsetX) / scale
     fun toWorldY(py: Float) = (py - offsetY) / scale
 

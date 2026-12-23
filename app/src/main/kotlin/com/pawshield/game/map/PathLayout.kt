@@ -9,11 +9,12 @@ import android.view.View
 import android.view.ViewGroup
 
 /** Places its children along a winding road: left to right, then right to left, and so on. */
-class PathLayout(context: Context, roadColor: Int, dashColor: Int) : ViewGroup(context) {
+class PathLayout(context: Context, roadColor: Int, edgeColor: Int) : ViewGroup(context) {
     private val density = resources.displayMetrics.density
     private val road = Path()
-    private val roadPaint = roadPaint(roadColor, 22 * density)
-    private val dashPaint = roadPaint(dashColor, 3 * density).apply {
+    private val edgePaint = roadPaint(edgeColor, 30 * density)
+    private val roadPaint = roadPaint(roadColor, 23 * density)
+    private val dashPaint = roadPaint(0xB3FFFFFF.toInt(), 3 * density).apply {
         pathEffect = DashPathEffect(floatArrayOf(8 * density, 10 * density), 0f)
     }
 
@@ -41,6 +42,8 @@ class PathLayout(context: Context, roadColor: Int, dashColor: Int) : ViewGroup(c
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
         road.rewind()
         val columnWidth = width / COLUMNS
+        var lastX = 0f
+        var lastY = 0f
         for (i in 0 until childCount) {
             val child = getChildAt(i)
             val row = i / COLUMNS
@@ -52,7 +55,17 @@ class PathLayout(context: Context, roadColor: Int, dashColor: Int) : ViewGroup(c
             child.layout(left, top, left + child.measuredWidth, top + child.measuredHeight)
             val x = left + child.measuredWidth / 2f
             val y = top + LevelNodeView.DISC_CENTER_DP * density
-            if (i == 0) road.moveTo(x, y) else road.lineTo(x, y)
+            when {
+                i == 0 -> road.moveTo(x, y)
+                // The turn at the end of a row bulges outwards.
+                step == 0 -> {
+                    val bulge = columnWidth * 0.4f * if (column == 0) -1 else 1
+                    road.cubicTo(x + bulge, lastY + (y - lastY) * 0.15f, x + bulge, y - (y - lastY) * 0.15f, x, y)
+                }
+                else -> road.cubicTo((lastX + x) / 2, lastY, (lastX + x) / 2, y, x, y)
+            }
+            lastX = x
+            lastY = y
         }
     }
 
@@ -61,6 +74,7 @@ class PathLayout(context: Context, roadColor: Int, dashColor: Int) : ViewGroup(c
     private fun wave() = 14 * density
 
     override fun onDraw(canvas: Canvas) {
+        canvas.drawPath(road, edgePaint)
         canvas.drawPath(road, roadPaint)
         canvas.drawPath(road, dashPaint)
     }

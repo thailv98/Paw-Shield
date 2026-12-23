@@ -5,6 +5,9 @@ import com.pawshield.core.geometry.Vec
 import com.pawshield.core.level.Level
 import kotlin.math.min
 
+/** What the tip of the line is doing, for feedback while drawing. */
+enum class TipState { FREE, BLOCKED, OUT_OF_INK }
+
 /**
  * Follows the finger while a line is drawn. The tip walks towards the finger in small steps and
  * stops at obstacles or when the ink runs out, so a line can never pass through anything.
@@ -20,6 +23,9 @@ class StrokeBuilder(
     var length = 0f
         private set
 
+    var tipState = TipState.FREE
+        private set
+
     fun moveTo(x: Float, y: Float) {
         val target = Vec(x.coerceIn(0f, Level.WIDTH), y.coerceIn(0f, Level.HEIGHT))
         if (_points.isEmpty()) {
@@ -30,12 +36,22 @@ class StrokeBuilder(
             val tip = _points.last()
             val remaining = tip.distanceTo(target)
             val step = min(STEP, maxLength - length)
-            if (remaining < STEP || step < MIN_STEP) return
+            if (step < MIN_STEP) {
+                tipState = TipState.OUT_OF_INK
+                return
+            }
+            if (remaining < STEP) {
+                tipState = TipState.FREE
+                return
+            }
             val next = Vec(
                 tip.x + (target.x - tip.x) * step / remaining,
                 tip.y + (target.y - tip.y) * step / remaining,
             )
-            if (!isFree(next)) return
+            if (!isFree(next)) {
+                tipState = TipState.BLOCKED
+                return
+            }
             _points += next
             length += step
         }

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/scrim"
+    android:clickable="true"
+    android:fillViewport="true"
+    android:focusable="true">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp">
+
+        <com.pawshield.game.ui.CardLayout
+            android:id="@+id/settings_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/panel"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                style="@style/Text.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/settings" />
+
+            <TextView
+                style="@style/SettingRow"
+                android:drawableStart="@drawable/ic_music"
+                android:labelFor="@+id/setting_music"
+                android:minHeight="36dp"
+                android:text="@string/music" />
+
+            <SeekBar
+                android:id="@id/setting_music"
+                style="@style/Slider"
+                android:contentDescription="@string/music" />
+
+            <TextView
+                style="@style/SettingRow"
+                android:drawableStart="@drawable/ic_sound"
+                android:labelFor="@+id/setting_sound"
+                android:minHeight="36dp"
+                android:text="@string/sound" />
+
+            <SeekBar
+                android:id="@id/setting_sound"
+                style="@style/Slider"
+                android:contentDescription="@string/sound" />
+
+            <Switch
+                android:id="@+id/setting_mute"
+                style="@style/SettingRow.Switch"
+                android:drawableStart="@drawable/ic_muted"
+                android:text="@string/mute" />
+
+            <Switch
+                android:id="@+id/setting_vibration"
+                style="@style/SettingRow.Switch"
+                android:drawableStart="@drawable/ic_vibration"
+                android:text="@string/vibration" />
+
+            <Switch
+                android:id="@+id/setting_motion"
+                style="@style/SettingRow.Switch"
+                android:drawableStart="@drawable/ic_motion"
+                android:text="@string/reduce_motion" />
+
+            <Button
+                android:id="@+id/settings_done"
+                style="@style/Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/done" />
+
+            <TextView
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/credits"
+                android:textSize="13sp" />
+        </com.pawshield.game.ui.CardLayout>
+    </FrameLayout>
+</ScrollView>

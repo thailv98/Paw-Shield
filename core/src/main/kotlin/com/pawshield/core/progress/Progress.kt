@@ -10,6 +10,9 @@ data class Progress(private val starsByLevel: Map<String, Int> = emptyMap()) {
     /** Winning always gives a star, so a level without stars has not been completed. */
     fun isCompleted(levelId: String): Boolean = starsFor(levelId) > 0
 
+    /** This progress plus a result; a worse one than before changes nothing. */
+    fun with(levelId: String, stars: Int) = Progress(starsByLevel + (levelId to maxOf(stars, starsFor(levelId))))
+
     fun starsIn(world: World): Int = world.levels.sumOf { starsFor(it.id) }
 
     fun isCompleted(world: World): Boolean = world.levels.all { isCompleted(it.id) }

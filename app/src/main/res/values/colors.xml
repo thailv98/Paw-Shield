@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="sky">#BFE9FF</color>
-    <color name="ink">#37324A</color>
-    <color name="panel">#FFFDF5</color>
-    <color name="accent">#FF9F45</color>
-    <color name="scrim">#99241F36</color>
-    <color name="track">#66FFFFFF</color>
-    <color name="star">#FFC83D</color>
-    <color name="locked">#D5D2DC</color>
+    <color name="sky">#8FDBFF</color>
+    <color name="ink">#3B2F4A</color>
+    <color name="panel">#FFF8E7</color>
+    <color name="panel_shade">#E3CFAE</color>
+    <color name="accent">#FF9A3D</color>
+    <color name="accent_light">#FFC78A</color>
+    <color name="accent_shade">#D96F1C</color>
+    <color name="good">#4CC38A</color>
+    <color name="scrim">#A6241C33</color>
+    <color name="track">#DDD0BC</color>
+    <color name="star">#FFC93C</color>
 </resources>

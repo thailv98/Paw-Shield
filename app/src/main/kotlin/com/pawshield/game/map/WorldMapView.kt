@@ -1,9 +1,7 @@
 package com.pawshield.game.map
 
 import android.content.Context
-import android.graphics.Color
 import android.graphics.Rect
-import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -16,10 +14,15 @@ import android.widget.TextView
 import com.pawshield.core.game.StarRating
 import com.pawshield.core.level.LevelCatalog
 import com.pawshield.core.level.World
+import com.pawshield.core.progress.LevelState
 import com.pawshield.core.progress.Progress
 import com.pawshield.core.progress.currentLevel
 import com.pawshield.core.progress.stateOf
 import com.pawshield.game.R
+import com.pawshield.game.render.GameTheme
+import com.pawshield.game.render.darker
+import com.pawshield.game.render.lighter
+import com.pawshield.game.ui.SceneryDrawable
 
 /** The scrolling map: one themed section per world with its levels along a road. */
 class WorldMapView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) :
@@ -27,12 +30,19 @@ class WorldMapView @JvmOverloads constructor(context: Context, attrs: AttributeS
 
     var onLevelChosen: (levelId: String) -> Unit = {}
 
+    /** A locked level was tapped; gets the level that has to be completed first. */
+    var onLockedChosen: (nextLevelId: String) -> Unit = {}
+
     private class Section(val world: World, val view: View, val road: PathLayout)
 
     private val column = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private lateinit var catalog: LevelCatalog
     private var sections = emptyList<Section>()
     private var scrollTarget: String? = null
+    private var current: String? = null
+
+    /** The furthest level the player has seen open on this map. */
+    private var seenCurrent: String? = null
 
     init {
         isFillViewport = true
@@ -46,18 +56,22 @@ class WorldMapView @JvmOverloads constructor(context: Context, attrs: AttributeS
     }
 
     private fun createSection(world: World): Section {
-        val theme = world.theme
+        val theme = GameTheme.of(world.theme)
         val view = LayoutInflater.from(context).inflate(R.layout.world_section, column, false)
-        view.background = GradientDrawable(
-            GradientDrawable.Orientation.TOP_BOTTOM,
-            intArrayOf(Color.parseColor(theme.skyTop), Color.parseColor(theme.skyBottom)),
-        )
+        view.background = SceneryDrawable(theme, horizon = 0.3f, unit = 46 * resources.displayMetrics.density)
         view.findViewById<TextView>(R.id.world_name).text = world.name
-        val road = PathLayout(context, Color.parseColor(theme.terrain), context.getColor(R.color.panel))
+        val road = PathLayout(context, lighter(theme.terrain, 0.35f), darker(theme.terrain, 0.35f))
         for (level in world.levels) {
-            val node = LevelNodeView(context, catalog.numberOf(level.id), level.icon, Color.parseColor(theme.accent))
+            val node = LevelNodeView(context, catalog.numberOf(level.id), level.icon, theme.accent)
             node.tag = level.id
-            node.setOnClickListener { onLevelChosen(level.id) }
+            node.setOnClickListener {
+                if (node.state != LevelState.LOCKED) {
+                    onLevelChosen(level.id)
+                } else {
+                    node.shake()
+                    onLockedChosen(current!!)
+                }
+            }
             road.addView(node)
         }
         view.findViewById<ViewGroup>(R.id.world_road).addView(
@@ -70,6 +84,7 @@ class WorldMapView @JvmOverloads constructor(context: Context, attrs: AttributeS
 
     fun show(progress: Progress) {
         val current = catalog.currentLevel(progress).id
+        this.current = current
         for (section in sections) {
             val world = section.world
             section.view.findViewById<TextView>(R.id.world_stars).text = context.getString(
@@ -86,6 +101,14 @@ class WorldMapView @JvmOverloads constructor(context: Context, attrs: AttributeS
                 )
             }
         }
+    }
+
+    /** Call when the map comes into view: a level that opened meanwhile gets a little fanfare. */
+    fun celebrateUnlocked(): Boolean {
+        val isNew = seenCurrent != null && seenCurrent != current
+        seenCurrent = current
+        if (isNew) (findNode(current!!) as LevelNodeView).pop()
+        return isNew
     }
 
     fun findNode(levelId: String): View? = sections.firstNotNullOfOrNull { it.road.childFor(levelId) }

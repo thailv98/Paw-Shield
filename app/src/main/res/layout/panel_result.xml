@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pause, victory and game over; ResultPanel shows the parts that each needs. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/scrim"
+    android:clickable="true"
+    android:fillViewport="true"
+    android:focusable="true">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp">
+
+        <com.pawshield.game.ui.CardLayout
+            android:id="@+id/overlay_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/panel"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:paddingBottom="26dp">
+
+            <com.pawshield.game.ui.PuppyView
+                android:id="@+id/overlay_puppy"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/overlay_title"
+                style="@style/Text.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                tools:text="Safe and sound!" />
+
+            <com.pawshield.game.ui.StarsView
+                android:id="@+id/overlay_stars"
+                android:layout_width="match_parent"
+                android:layout_height="104dp"
+                android:layout_marginTop="6dp" />
+
+            <LinearLayout
+                android:id="@+id/overlay_goals"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:baselineAligned="false">
+
+                <TextView
+                    android:id="@+id/goal_safe"
+                    style="@style/Text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:drawableTop="@drawable/ic_check"
+                    android:drawablePadding="4dp"
+                    android:gravity="center_horizontal"
+                    android:text="@string/goal_safe"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/goal_unhurt"
+                    style="@style/Text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:drawableTop="@drawable/ic_check"
+                    android:drawablePadding="4dp"
+                    android:gravity="center_horizontal"
+                    android:text="@string/goal_unhurt"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/goal_ink"
+                    style="@style/Text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:drawableTop="@drawable/ic_check"
+                    android:drawablePadding="4dp"
+                    android:gravity="center_horizontal"
+                    android:text="@string/goal_ink"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/overlay_message"
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textStyle="bold"
+                tools:text="New best!" />
+
+            <TextView
+                android:id="@+id/overlay_tip"
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                tools:text="Close every gap a bee could fit through." />
+
+            <Button
+                android:id="@+id/overlay_primary"
+                style="@style/Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="16dp"
+                tools:text="Next level" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:baselineAligned="false">
+
+                <LinearLayout
+                    android:id="@+id/overlay_restart_cell"
+                    style="@style/PanelAction">
+
+                    <ImageButton
+                        android:id="@+id/overlay_restart"
+                        style="@style/IconButton"
+                        android:contentDescription="@string/restart"
+                        android:src="@drawable/ic_restart" />
+
+                    <TextView
+                        android:id="@+id/overlay_restart_label"
+                        style="@style/Text.Label"
+                        android:text="@string/replay" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/overlay_settings_cell"
+                    style="@style/PanelAction">
+
+                    <ImageButton
+                        android:id="@+id/overlay_settings"
+                        style="@style/IconButton"
+                        android:contentDescription="@string/settings"
+                        android:src="@drawable/ic_settings" />
+
+                    <TextView
+                        style="@style/Text.Label"
+                        android:text="@string/settings" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/overlay_map_cell"
+                    style="@style/PanelAction">
+
+                    <ImageButton
+                        android:id="@+id/overlay_map"
+                        style="@style/IconButton"
+                        android:contentDescription="@string/world_map"
+                        android:src="@drawable/ic_map" />
+
+                    <TextView
+                        style="@style/Text.Label"
+                        android:text="@string/map_short" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/overlay_home_cell"
+                    style="@style/PanelAction">
+
+                    <ImageButton
+                        android:id="@+id/overlay_home"
+                        style="@style/IconButton"
+                        android:contentDescription="@string/home"
+                        android:src="@drawable/ic_home" />
+
+                    <TextView
+                        style="@style/Text.Label"
+                        android:text="@string/home" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.pawshield.game.ui.CardLayout>
+    </FrameLayout>
+</ScrollView>

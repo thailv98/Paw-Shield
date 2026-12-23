@@ -4,12 +4,14 @@
       "id": "meadow",
       "name": "Sunny Meadow",
       "theme": {
-        "skyTop": "#BFE9FF",
-        "skyBottom": "#FFF4D6",
-        "terrain": "#9BCF7A",
-        "liquid": "#4DB4E8",
-        "accent": "#FFD166",
-        "weather": "clouds"
+        "skyTop": "#7FD3FF",
+        "skyBottom": "#FFF6D2",
+        "terrain": "#C98D57",
+        "surface": "#7FD157",
+        "liquid": "#3FB4F0",
+        "accent": "#9BE36B",
+        "weather": "clouds",
+        "scenery": "meadow"
       },
       "levels": [
         { "id": "meadow/01", "icon": "shield" },
@@ -28,12 +30,14 @@
       "id": "lake",
       "name": "Ripple Lake",
       "theme": {
-        "skyTop": "#A8E6E1",
-        "skyBottom": "#EAFBF3",
-        "terrain": "#7FC4A0",
-        "liquid": "#3FA7DC",
-        "accent": "#5CC8F0",
-        "weather": "clouds"
+        "skyTop": "#72DCE0",
+        "skyBottom": "#F0FCE6",
+        "terrain": "#A78E72",
+        "surface": "#4FC08D",
+        "liquid": "#2FA5E8",
+        "accent": "#4CC9F0",
+        "weather": "clouds",
+        "scenery": "lake"
       },
       "levels": [
         { "id": "lake/01", "icon": "water" },
@@ -52,12 +56,14 @@
       "id": "canyon",
       "name": "Amber Canyon",
       "theme": {
-        "skyTop": "#FFD9A0",
-        "skyBottom": "#FFF1D6",
-        "terrain": "#D99A6C",
-        "liquid": "#4DB4E8",
-        "accent": "#FF9F45",
-        "weather": "clouds"
+        "skyTop": "#FFC078",
+        "skyBottom": "#FFF0CC",
+        "terrain": "#CF7B4C",
+        "surface": "#F5B95F",
+        "liquid": "#3FB4F0",
+        "accent": "#FF8A3D",
+        "weather": "clouds",
+        "scenery": "canyon"
       },
       "levels": [
         { "id": "canyon/01", "icon": "slope" },
@@ -76,12 +82,14 @@
       "id": "frost",
       "name": "Frosty Peaks",
       "theme": {
-        "skyTop": "#C5D8F7",
-        "skyBottom": "#F4F8FF",
-        "terrain": "#B5D2F0",
-        "liquid": "#6FA8DC",
-        "accent": "#9FC6FF",
-        "weather": "snow"
+        "skyTop": "#8FB8F5",
+        "skyBottom": "#F1F7FF",
+        "terrain": "#7FA3D8",
+        "surface": "#FAFDFF",
+        "liquid": "#5A9FE0",
+        "accent": "#8CB8FF",
+        "weather": "snow",
+        "scenery": "peaks"
       },
       "levels": [
         { "id": "frost/01", "icon": "shield" },
@@ -100,12 +108,14 @@
       "id": "ember",
       "name": "Ember Isles",
       "theme": {
-        "skyTop": "#F7A98B",
-        "skyBottom": "#FFE0B5",
-        "terrain": "#8D6B78",
-        "liquid": "#FF6B3D",
-        "accent": "#FF7F6B",
-        "weather": "embers"
+        "skyTop": "#F08070",
+        "skyBottom": "#FFDDA6",
+        "terrain": "#6E4A60",
+        "surface": "#B5607A",
+        "liquid": "#FF5A2C",
+        "accent": "#FF6B5C",
+        "weather": "embers",
+        "scenery": "volcano"
       },
       "levels": [
         { "id": "ember/01", "icon": "water" },

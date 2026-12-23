@@ -1,9 +1,11 @@
 package com.pawshield.core
 
 import com.pawshield.core.game.GameConfig
+import com.pawshield.core.game.GameEvent
 import com.pawshield.core.game.GameSession
 import com.pawshield.core.game.LossReason
 import com.pawshield.core.game.Phase
+import com.pawshield.core.game.TipState
 import com.pawshield.core.geometry.Vec
 import com.pawshield.core.level.HiveDef
 import com.pawshield.core.level.Level
@@ -148,5 +150,45 @@ class GameSessionTest {
         session.run(5f)
         session.pause()
         assertFalse(session.isPaused)
+    }
+
+    private fun eventsOf(session: GameSession) = buildList { session.drainEvents(::add) }
+
+    @Test
+    fun `a win is reported once and every bee is defeated`() {
+        session.draw(listOf(Vec(4f, 12.8f), Vec(4f, 11.4f), Vec(6f, 11.4f), Vec(6f, 12.8f)))
+        session.run(8f)
+        val events = eventsOf(session)
+        assertEquals(1, events.count { it is GameEvent.LineReleased })
+        assertEquals(3, events.count { it is GameEvent.BeeReleased })
+        assertTrue(events.any { it is GameEvent.BeeBump })
+        assertEquals(1, events.count { it is GameEvent.Won })
+        assertEquals(3, events.count { it is GameEvent.BeeDefeated })
+        assertTrue(session.bees.isEmpty())
+        assertTrue(eventsOf(session).isEmpty())
+    }
+
+    @Test
+    fun `impacts and stings are reported`() {
+        session.draw(farAwayLine)
+        session.run(6f)
+        val events = eventsOf(session)
+        val landing = events.filterIsInstance<GameEvent.Impact>().first()
+        assertEquals(13f, landing.y, 0.3f)
+        assertTrue(landing.strength > 0.5f)
+        assertEquals(config.puppyHealth - session.puppies[0].health, events.count { it is GameEvent.PuppyStung })
+        assertTrue(events.any { it is GameEvent.PuppyStung })
+    }
+
+    @Test
+    fun `the tip of the line tells why it stopped`() {
+        session.startStroke(3f, 12f)
+        assertEquals(TipState.FREE, session.tipState)
+        session.continueStroke(5f, 12.5f)
+        assertEquals(TipState.BLOCKED, session.tipState)
+        session.continueStroke(3f, 11f)
+        assertEquals(TipState.FREE, session.tipState)
+        session.continueStroke(3f, 2f)
+        assertEquals(TipState.OUT_OF_INK, session.tipState)
     }
 }
