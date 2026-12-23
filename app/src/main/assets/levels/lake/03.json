@@ -1,0 +1,22 @@
+{
+  "name": "Stepping Stones",
+  "hint": "Hook the shield over the edge",
+  "surviveSeconds": 8,
+  "ink": 12.5,
+  "starInk": 9.5,
+  "puppies": [
+    { "x": 5, "y": 10 }
+  ],
+  "hives": [
+    { "x": 1.5, "y": 4, "bees": 3 },
+    { "x": 8.5, "y": 4, "bees": 3 }
+  ],
+  "solids": [
+    { "x": 1.5, "y": 17.25, "w": 1.8, "h": 13.5 },
+    { "x": 5.0, "y": 17.25, "w": 2, "h": 13.5 },
+    { "x": 8.5, "y": 17.25, "w": 1.8, "h": 13.5 }
+  ],
+  "hazards": [
+    { "kind": "water", "x": 5.0, "y": 18.75, "w": 20, "h": 10.5 }
+  ]
+}

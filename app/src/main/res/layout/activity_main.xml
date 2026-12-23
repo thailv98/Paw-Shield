@@ -54,15 +54,44 @@
                         android:textStyle="bold"
                         tools:text="1. First Shield" />
 
-                    <ProgressBar
-                        android:id="@+id/ink_bar"
-                        style="?android:attr/progressBarStyleHorizontal"
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="12dp"
-                        android:layout_marginTop="6dp"
-                        android:contentDescription="@string/ink_left"
-                        android:max="1000"
-                        android:progressDrawable="@drawable/ink_bar" />
+                        android:layout_height="20dp"
+                        android:layout_marginTop="2dp">
+
+                        <ProgressBar
+                            android:id="@+id/ink_bar"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="12dp"
+                            android:layout_gravity="center_vertical"
+                            android:contentDescription="@string/ink_left"
+                            android:max="1000"
+                            android:progressDrawable="@drawable/ink_bar" />
+
+                        <!-- The star sits where the ink level must stay above to earn it. -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <Space
+                                android:id="@+id/ink_star_before"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent" />
+
+                            <ImageView
+                                android:id="@+id/ink_star"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_star" />
+
+                            <Space
+                                android:id="@+id/ink_star_after"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent" />
+                        </LinearLayout>
+                    </FrameLayout>
                 </LinearLayout>
 
                 <ImageButton
@@ -120,6 +149,29 @@
                     android:layout_height="wrap_content"
                     tools:text="Paused" />
 
+                <LinearLayout
+                    android:id="@+id/overlay_stars"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:importantForAccessibility="no" />
+
+                    <ImageView
+                        android:layout_width="68dp"
+                        android:layout_height="68dp"
+                        android:importantForAccessibility="no" />
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
+
                 <TextView
                     android:id="@+id/overlay_message"
                     style="@style/Text"
@@ -145,48 +197,19 @@
                     android:text="@string/restart" />
 
                 <Button
-                    android:id="@+id/overlay_levels"
+                    android:id="@+id/overlay_map"
                     style="@style/Button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="@string/levels" />
+                    android:text="@string/world_map" />
             </LinearLayout>
         </FrameLayout>
     </FrameLayout>
 
-    <ScrollView
-        android:id="@+id/level_screen"
+    <com.pawshield.game.map.WorldMapView
+        android:id="@+id/world_map"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="24dp">
-
-            <TextView
-                style="@style/Text.Title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/app_name"
-                android:textSize="40sp" />
-
-            <TextView
-                style="@style/Text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:text="@string/choose_level" />
-
-            <GridLayout
-                android:id="@+id/level_grid"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:columnCount="3" />
-        </LinearLayout>
-    </ScrollView>
+        android:clipToPadding="false" />
 </FrameLayout>

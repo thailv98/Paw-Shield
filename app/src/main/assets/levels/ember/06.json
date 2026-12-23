@@ -1,0 +1,20 @@
+{
+  "name": "Volcano Side",
+  "surviveSeconds": 13,
+  "ink": 8.0,
+  "starInk": 7.5,
+  "beeSpeed": 1.25,
+  "puppies": [
+    { "x": 5.4, "y": 10.5 }
+  ],
+  "hives": [
+    { "x": 8.5, "y": 3.5, "bees": 7 },
+    { "x": 1.5, "y": 3, "bees": 6 }
+  ],
+  "solids": [
+    { "x": 3.3, "y": 16.231, "w": 24, "h": 11, "angle": 18 }
+  ],
+  "props": [
+    { "x": 1.2, "y": 9, "r": 0.45, "density": 1 }
+  ]
+}

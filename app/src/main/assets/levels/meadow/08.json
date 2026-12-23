@@ -1,0 +1,17 @@
+{
+  "name": "Hilltop",
+  "surviveSeconds": 8,
+  "ink": 11.0,
+  "starInk": 8.0,
+  "puppies": [
+    { "x": 5, "y": 11.5 }
+  ],
+  "hives": [
+    { "x": 2, "y": 4, "bees": 3 },
+    { "x": 8, "y": 4, "bees": 3 }
+  ],
+  "solids": [
+    { "x": 5, "y": 15, "r": 3 },
+    { "x": 5, "y": 18.5, "w": 20, "h": 11 }
+  ]
+}

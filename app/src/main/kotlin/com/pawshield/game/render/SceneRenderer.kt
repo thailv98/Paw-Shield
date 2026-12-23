@@ -2,6 +2,7 @@ package com.pawshield.game.render
 
 import android.graphics.Canvas
 import android.graphics.LinearGradient
+import android.graphics.Paint
 import android.graphics.Shader
 import com.pawshield.core.game.GameSession
 import com.pawshield.core.game.Phase
@@ -13,6 +14,7 @@ import com.pawshield.core.geometry.Vec
 import com.pawshield.core.level.HazardDef
 import com.pawshield.core.level.HazardKind
 import com.pawshield.core.level.Level
+import com.pawshield.core.level.Weather
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.sin
@@ -33,9 +35,16 @@ class SceneRenderer(private val theme: GameTheme = GameTheme()) {
 
         drawCloud(canvas, 2f, 2.2f, time, 0.12f)
         drawCloud(canvas, 7f, 5.4f, time, 0.08f)
+        when (theme.weather) {
+            Weather.CLOUDS -> Unit
+            Weather.SNOW -> drawFlakes(canvas, time, fallSpeed = 0.7f, theme.snow)
+            Weather.EMBERS -> drawFlakes(canvas, time, fallSpeed = -0.5f, theme.ember)
+        }
         val level = session.level
         level.hazards.filter { it.kind == HazardKind.SPIKES }.forEach { drawSpikes(canvas, it) }
-        level.solids.forEach { drawPiece(canvas, it.placed, theme.terrain) }
+        // Outlines first and fills on top, so that touching pieces look like one.
+        level.solids.forEach { drawShape(canvas, it.placed, brush.stroke(theme.outline, Brush.OUTLINE * 2)) }
+        level.solids.forEach { drawShape(canvas, it.placed, brush.fill(theme.terrain)) }
         level.hives.forEach { beePainter.drawHive(canvas, it.x, it.y, session.config.hiveRadius, time) }
         session.props.forEach { body -> body.placedParts().forEach { drawProp(canvas, it) } }
 
@@ -78,24 +87,35 @@ class SceneRenderer(private val theme: GameTheme = GameTheme()) {
         canvas.drawArc(x - 0.8f, y - 0.8f, x + 0.3f, y + 0.3f, 180f, 180f, true, paint)
     }
 
-    private fun drawPiece(canvas: Canvas, piece: PlacedShape, color: Int) {
+    /** Specks that sink or, with a negative speed, rise and wrap around the level. */
+    private fun drawFlakes(canvas: Canvas, time: Float, fallSpeed: Float, color: Int) {
+        val paint = brush.fill(color)
+        for (i in 0 until FLAKES) {
+            val speed = fallSpeed * (0.7f + 0.6f * (i % 5) / 4f)
+            val x = (i * 3.7f) % Level.WIDTH + sin(time + i) * 0.25f
+            val y = (i * 2.3f + time * speed).mod(Level.HEIGHT)
+            canvas.drawCircle(x, y, 0.04f + 0.02f * (i % 3), paint)
+        }
+    }
+
+    private fun drawShape(canvas: Canvas, piece: PlacedShape, paint: Paint) {
         canvas.save()
         canvas.translate(piece.x, piece.y)
         canvas.rotate(Math.toDegrees(piece.angle.toDouble()).toFloat())
         when (val shape = piece.shape) {
-            is Circle -> brush.outlinedOval(canvas, 0f, 0f, shape.radius, shape.radius, color)
+            is Circle -> canvas.drawCircle(0f, 0f, shape.radius, paint)
             is Box -> {
                 val x = shape.width / 2
                 val y = shape.height / 2
-                canvas.drawRect(-x, -y, x, y, brush.fill(color))
-                canvas.drawRect(-x, -y, x, y, brush.stroke(theme.outline, Brush.OUTLINE))
+                canvas.drawRect(-x, -y, x, y, paint)
             }
         }
         canvas.restore()
     }
 
     private fun drawProp(canvas: Canvas, piece: PlacedShape) {
-        drawPiece(canvas, piece, theme.prop)
+        drawShape(canvas, piece, brush.fill(theme.prop))
+        drawShape(canvas, piece, brush.stroke(theme.outline, Brush.OUTLINE))
         canvas.save()
         canvas.translate(piece.x, piece.y)
         canvas.rotate(Math.toDegrees(piece.angle.toDouble()).toFloat())
@@ -155,5 +175,9 @@ class SceneRenderer(private val theme: GameTheme = GameTheme()) {
         if (points.size == 1) brush.path.lineTo(points[0].x + 0.001f, points[0].y)
         for (i in 1 until points.size) brush.path.lineTo(points[i].x, points[i].y)
         canvas.drawPath(brush.path, brush.stroke(theme.line, thickness))
+    }
+
+    private companion object {
+        const val FLAKES = 28
     }
 }

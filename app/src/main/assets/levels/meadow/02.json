@@ -1,0 +1,17 @@
+{
+  "name": "Out of the Way",
+  "hint": "A shorter line earns an extra star",
+  "surviveSeconds": 6,
+  "ink": 12.0,
+  "starInk": 8.0,
+  "beeSpeed": 0.9,
+  "puppies": [
+    { "x": 2.5, "y": 12.5 }
+  ],
+  "hives": [
+    { "x": 8, "y": 4, "bees": 4 }
+  ],
+  "solids": [
+    { "x": 5, "y": 18.5, "w": 20, "h": 11 }
+  ]
+}

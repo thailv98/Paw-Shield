@@ -26,9 +26,10 @@ enum class LossReason { STUNG, HAZARD, FELL }
  */
 class GameSession(
     val level: Level,
-    val config: GameConfig = GameConfig(),
+    config: GameConfig = GameConfig(),
     private val random: Random = Random.Default,
 ) {
+    val config = config.copy(beeSpeed = config.beeSpeed * level.beeSpeed)
     private val world = PhysicsWorld(config.gravity)
     private val terrain = level.solids.map { it.placed }
 
@@ -74,6 +75,13 @@ class GameSession(
     /** Time since the level was won or lost; the world keeps moving so the ending can play out. */
     var secondsSinceEnd = 0f
         private set
+
+    /** How well the level was played; null until it is won. */
+    val rating: StarRating?
+        get() = if (phase != Phase.WON) null else StarRating(
+            unhurt = puppies.all { it.health == it.maxHealth },
+            inkSaved = usedInk <= level.starInk,
+        )
 
     /** Fraction of the ink still available, 0..1. */
     val inkLeft: Float get() = (1 - (stroke?.length ?: usedInk) / level.ink).coerceIn(0f, 1f)
@@ -224,6 +232,7 @@ class GameSession(
             piece.angle,
             listOf(PlacedShape(piece.shape, 0f, 0f)),
             dynamic = false,
+            friction = level.friction,
             sensor = sensor,
         ),
     )

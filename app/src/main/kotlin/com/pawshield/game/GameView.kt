@@ -8,6 +8,7 @@ import android.view.Choreographer
 import android.view.MotionEvent
 import android.view.View
 import com.pawshield.core.game.GameSession
+import com.pawshield.game.render.GameTheme
 import com.pawshield.game.render.SceneRenderer
 import com.pawshield.game.render.Viewport
 
@@ -33,7 +34,15 @@ class GameView @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
             updateViewport()
         }
 
-    private val renderer = SceneRenderer()
+    var theme = GameTheme()
+        set(value) {
+            if (field == value) return
+            field = value
+            renderer = SceneRenderer(value)
+            invalidate()
+        }
+
+    private var renderer = SceneRenderer(theme)
     private var viewport = Viewport.fit(1, 1, 0)
     private var drawingPointer = MotionEvent.INVALID_POINTER_ID
     private var lastFrameNanos = 0L

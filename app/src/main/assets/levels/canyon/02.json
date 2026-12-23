@@ -1,0 +1,24 @@
+{
+  "name": "Rolling Stone",
+  "hint": "Something heavy is about to roll down",
+  "surviveSeconds": 9,
+  "ink": 8.0,
+  "starInk": 6.5,
+  "beeSpeed": 1.05,
+  "puppies": [
+    { "x": 5.8, "y": 12.5 }
+  ],
+  "hives": [
+    { "x": 8.5, "y": 4, "bees": 7 }
+  ],
+  "solids": [
+    { "x": 1.6, "y": 9, "w": 4, "h": 0.4, "angle": 14 },
+    { "x": 5, "y": 18.5, "w": 20, "h": 11 }
+  ],
+  "props": [
+    { "x": 0.9, "y": 8.05, "r": 0.5, "density": 1.5 }
+  ],
+  "hazards": [
+    { "kind": "spikes", "x": 9.0, "y": 12.75, "w": 2, "h": 0.5 }
+  ]
+}

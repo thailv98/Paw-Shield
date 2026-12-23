@@ -1,0 +1,21 @@
+{
+  "name": "Blizzard",
+  "hint": "They are coming from everywhere!",
+  "surviveSeconds": 12,
+  "ink": 11.0,
+  "starInk": 10.0,
+  "beeSpeed": 1.2,
+  "friction": 0.1,
+  "puppies": [
+    { "x": 5, "y": 8.25 }
+  ],
+  "hives": [
+    { "x": 1.2, "y": 3.5, "bees": 4 },
+    { "x": 8.8, "y": 3.5, "bees": 4 },
+    { "x": 5, "y": 12, "bees": 4, "delay": 1 }
+  ],
+  "solids": [
+    { "x": 5.0, "y": 9.0, "w": 3.0, "h": 0.5 },
+    { "x": 5, "y": 18.5, "w": 20, "h": 11 }
+  ]
+}

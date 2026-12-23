@@ -1,0 +1,17 @@
+{
+  "name": "Slippery Slope",
+  "hint": "A shield has to stand on uneven ground too",
+  "surviveSeconds": 9,
+  "ink": 8.5,
+  "starInk": 6.5,
+  "beeSpeed": 1.05,
+  "puppies": [
+    { "x": 4.5, "y": 10.8 }
+  ],
+  "hives": [
+    { "x": 8.5, "y": 4, "bees": 7 }
+  ],
+  "solids": [
+    { "x": 3.669, "y": 16.822, "w": 24, "h": 11, "angle": 14 }
+  ]
+}

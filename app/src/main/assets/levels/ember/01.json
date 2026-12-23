@@ -1,0 +1,23 @@
+{
+  "name": "Hot Stones",
+  "hint": "Lava is even worse than water",
+  "surviveSeconds": 11,
+  "ink": 10.0,
+  "starInk": 9.0,
+  "beeSpeed": 1.2,
+  "puppies": [
+    { "x": 5, "y": 10 }
+  ],
+  "hives": [
+    { "x": 1.5, "y": 4, "bees": 6 },
+    { "x": 8.5, "y": 4, "bees": 5 }
+  ],
+  "solids": [
+    { "x": 1.5, "y": 17.75, "w": 1.8, "h": 12.5 },
+    { "x": 5.0, "y": 17.25, "w": 1.8, "h": 13.5 },
+    { "x": 8.5, "y": 17.75, "w": 1.8, "h": 12.5 }
+  ],
+  "hazards": [
+    { "kind": "water", "x": 5.0, "y": 18.5, "w": 20, "h": 11 }
+  ]
+}

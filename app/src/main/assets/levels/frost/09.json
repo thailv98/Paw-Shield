@@ -1,0 +1,22 @@
+{
+  "name": "Cold Bath",
+  "surviveSeconds": 11,
+  "ink": 17.5,
+  "starInk": 16.0,
+  "beeSpeed": 1.2,
+  "friction": 0.1,
+  "puppies": [
+    { "x": 5, "y": 9.7 }
+  ],
+  "hives": [
+    { "x": 2, "y": 3.5, "bees": 5 },
+    { "x": 8, "y": 3.5, "bees": 6 }
+  ],
+  "solids": [
+    { "x": -1.0, "y": 17.5, "w": 8, "h": 13 },
+    { "x": 11.0, "y": 17.5, "w": 8, "h": 13 }
+  ],
+  "hazards": [
+    { "kind": "water", "x": 5.0, "y": 18.75, "w": 4, "h": 10.5 }
+  ]
+}

@@ -1,16 +1,12 @@
 package com.pawshield.core.level
 
-/** Where level files come from: Android assets in the app, a directory in tests. */
-interface LevelSource {
-    fun fileNames(): List<String>
-    fun read(fileName: String): String
+/** Where game content comes from: Android assets in the app, a directory in tests. */
+fun interface ContentSource {
+    fun read(path: String): String
 }
 
-/** Levels are played in file name order, so adding a level only means adding a file. */
-class LevelRepository(private val source: LevelSource) {
-    private val files = source.fileNames().filter { it.endsWith(".json") }.sorted()
+class LevelRepository(private val source: ContentSource) {
+    val catalog: LevelCatalog = LevelCatalog.parse(source.read("worlds.json"))
 
-    val count: Int get() = files.size
-
-    fun load(index: Int): Level = Level.parse(source.read(files[index]))
+    fun load(levelId: String): Level = Level.parse(source.read("levels/$levelId.json"))
 }

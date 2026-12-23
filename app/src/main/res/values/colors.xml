@@ -6,4 +6,6 @@
     <color name="accent">#FF9F45</color>
     <color name="scrim">#99241F36</color>
     <color name="track">#66FFFFFF</color>
+    <color name="star">#FFC83D</color>
+    <color name="locked">#D5D2DC</color>
 </resources>

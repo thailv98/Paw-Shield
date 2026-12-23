@@ -1,0 +1,19 @@
+{
+  "name": "Frosty Friends",
+  "surviveSeconds": 11,
+  "ink": 11.5,
+  "starInk": 10.0,
+  "beeSpeed": 1.15,
+  "friction": 0.1,
+  "puppies": [
+    { "x": 3.6, "y": 12.5 },
+    { "x": 6.4, "y": 12.5 }
+  ],
+  "hives": [
+    { "x": 1.5, "y": 4, "bees": 5 },
+    { "x": 8.5, "y": 4, "bees": 5 }
+  ],
+  "solids": [
+    { "x": 5, "y": 18.5, "w": 20, "h": 11 }
+  ]
+}

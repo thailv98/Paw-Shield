@@ -1,0 +1,22 @@
+{
+  "name": "Rockfall",
+  "hint": "Watch your head",
+  "surviveSeconds": 9,
+  "ink": 9.0,
+  "starInk": 7.0,
+  "beeSpeed": 1.05,
+  "puppies": [
+    { "x": 5, "y": 12.5 }
+  ],
+  "hives": [
+    { "x": 1.5, "y": 4, "bees": 4 },
+    { "x": 8.5, "y": 4, "bees": 4 }
+  ],
+  "solids": [
+    { "x": 5, "y": 18.5, "w": 20, "h": 11 }
+  ],
+  "props": [
+    { "x": 4.6, "y": 6, "r": 0.6, "density": 1.5 },
+    { "x": 6.6, "y": 4.6, "r": 0.5, "density": 1.5 }
+  ]
+}

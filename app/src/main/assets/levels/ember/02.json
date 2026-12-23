@@ -1,0 +1,21 @@
+{
+  "name": "Lava Bowl",
+  "surviveSeconds": 11,
+  "ink": 19.0,
+  "starInk": 17.5,
+  "beeSpeed": 1.2,
+  "puppies": [
+    { "x": 5, "y": 9 }
+  ],
+  "hives": [
+    { "x": 2, "y": 3.5, "bees": 6 },
+    { "x": 8, "y": 3.5, "bees": 6 }
+  ],
+  "solids": [
+    { "x": -1.1, "y": 17.15, "w": 7.8, "h": 13.7 },
+    { "x": 11.1, "y": 17.5, "w": 7.8, "h": 13 }
+  ],
+  "hazards": [
+    { "kind": "water", "x": 5.0, "y": 18.5, "w": 4.4, "h": 11 }
+  ]
+}

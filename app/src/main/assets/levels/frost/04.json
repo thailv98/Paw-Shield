@@ -1,0 +1,19 @@
+{
+  "name": "Frozen Slope",
+  "hint": "Something solid stops the slide",
+  "surviveSeconds": 10,
+  "ink": 8.5,
+  "starInk": 7.0,
+  "beeSpeed": 1.15,
+  "friction": 0.1,
+  "puppies": [
+    { "x": 6.6, "y": 11.06 }
+  ],
+  "hives": [
+    { "x": 3, "y": 3.5, "bees": 10 }
+  ],
+  "solids": [
+    { "x": 4.045, "y": 16.716, "w": 24, "h": 11, "angle": 10 },
+    { "x": 7.9, "y": 11.5, "w": 0.6, "h": 3 }
+  ]
+}

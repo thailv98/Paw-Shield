@@ -1,0 +1,22 @@
+{
+  "name": "Edge of the World",
+  "surviveSeconds": 14,
+  "ink": 8.0,
+  "starInk": 7.5,
+  "beeSpeed": 1.3,
+  "puppies": [
+    { "x": 4.2, "y": 8.5 }
+  ],
+  "hives": [
+    { "x": 8.5, "y": 3, "bees": 5 },
+    { "x": 8.5, "y": 11, "bees": 5 },
+    { "x": 2, "y": 3, "bees": 4 }
+  ],
+  "solids": [
+    { "x": 0.0, "y": 16.5, "w": 10, "h": 15 },
+    { "x": 10.0, "y": 18.5, "w": 10, "h": 11 }
+  ],
+  "hazards": [
+    { "kind": "spikes", "x": 7.5, "y": 12.75, "w": 5, "h": 0.5 }
+  ]
+}

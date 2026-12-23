@@ -1,0 +1,22 @@
+{
+  "name": "Boulder Alley",
+  "surviveSeconds": 10,
+  "ink": 7.5,
+  "starInk": 6.5,
+  "beeSpeed": 1.1,
+  "puppies": [
+    { "x": 5, "y": 12.5 }
+  ],
+  "hives": [
+    { "x": 5, "y": 4, "bees": 9 }
+  ],
+  "solids": [
+    { "x": 1.2, "y": 9, "w": 3.6, "h": 0.4, "angle": 14 },
+    { "x": 8.8, "y": 9, "w": 3.6, "h": 0.4, "angle": -14 },
+    { "x": 5, "y": 18.5, "w": 20, "h": 11 }
+  ],
+  "props": [
+    { "x": 0.7, "y": 8.1, "r": 0.5, "density": 1.5 },
+    { "x": 9.3, "y": 8.1, "r": 0.5, "density": 1.5 }
+  ]
+}

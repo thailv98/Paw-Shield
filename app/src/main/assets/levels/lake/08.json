@@ -1,0 +1,20 @@
+{
+  "name": "Waterfall Ledge",
+  "surviveSeconds": 9,
+  "ink": 9.0,
+  "starInk": 7.0,
+  "beeSpeed": 1.05,
+  "puppies": [
+    { "x": 7.4, "y": 8.5 }
+  ],
+  "hives": [
+    { "x": 2, "y": 3.5, "bees": 4 },
+    { "x": 2, "y": 12, "bees": 4 }
+  ],
+  "solids": [
+    { "x": 10.25, "y": 9.25, "w": 9.5, "h": 0.5 }
+  ],
+  "hazards": [
+    { "kind": "water", "x": 5.0, "y": 19.25, "w": 20, "h": 9.5 }
+  ]
+}

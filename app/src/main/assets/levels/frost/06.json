@@ -1,0 +1,23 @@
+{
+  "name": "Snowball Fight",
+  "surviveSeconds": 11,
+  "ink": 7.5,
+  "starInk": 6.5,
+  "beeSpeed": 1.15,
+  "friction": 0.1,
+  "puppies": [
+    { "x": 5, "y": 12.5 }
+  ],
+  "hives": [
+    { "x": 5, "y": 3.5, "bees": 10 }
+  ],
+  "solids": [
+    { "x": 1.2, "y": 9, "w": 3.6, "h": 0.4, "angle": 14 },
+    { "x": 8.8, "y": 9, "w": 3.6, "h": 0.4, "angle": -14 },
+    { "x": 5, "y": 18.5, "w": 20, "h": 11 }
+  ],
+  "props": [
+    { "x": 0.7, "y": 8.0, "r": 0.6, "density": 0.8 },
+    { "x": 9.3, "y": 8.0, "r": 0.6, "density": 0.8 }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Falling Rocks",
+  "surviveSeconds": 12,
+  "ink": 8.0,
+  "starInk": 7.0,
+  "beeSpeed": 1.25,
+  "puppies": [
+    { "x": 5, "y": 12.5 }
+  ],
+  "hives": [
+    { "x": 1.5, "y": 5, "bees": 6 },
+    { "x": 8.5, "y": 5, "bees": 6 }
+  ],
+  "solids": [
+    { "x": 5, "y": 18.5, "w": 20, "h": 11 }
+  ],
+  "props": [
+    { "x": 5, "y": 6, "r": 0.6, "density": 1.5 },
+    { "x": 3.6, "y": 3.5, "r": 0.5, "density": 1.5 },
+    { "x": 6.4, "y": 2.6, "r": 0.5, "density": 1.5 }
+  ]
+}

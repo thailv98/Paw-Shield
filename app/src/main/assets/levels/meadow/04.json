@@ -1,0 +1,19 @@
+{
+  "name": "The Pit",
+  "hint": "Close the lid",
+  "surviveSeconds": 7,
+  "ink": 9.0,
+  "starInk": 6.5,
+  "beeSpeed": 0.95,
+  "puppies": [
+    { "x": 5, "y": 12.5 }
+  ],
+  "hives": [
+    { "x": 5, "y": 3.5, "bees": 5 }
+  ],
+  "solids": [
+    { "x": 5, "y": 18.5, "w": 20, "h": 11 },
+    { "x": -0.75, "y": 17.0, "w": 8.5, "h": 14 },
+    { "x": 10.75, "y": 17.0, "w": 8.5, "h": 14 }
+  ]
+}

@@ -20,6 +20,12 @@ data class Level(
     val surviveSeconds: Float,
     /** Longest line the player may draw, in metres. */
     val ink: Float,
+    /** Winning with a line no longer than this earns the ink star. */
+    val starInk: Float = ink * 0.7f,
+    /** Multiplies the speed of the bees, to make later levels more hectic. */
+    val beeSpeed: Float = 1f,
+    /** Grip of the terrain: 0.6 is grass, 0.1 is ice. */
+    val friction: Float = 0.6f,
     val puppies: List<PuppyDef>,
     val hives: List<HiveDef>,
     val solids: List<PieceDef> = emptyList(),
@@ -29,6 +35,9 @@ data class Level(
     init {
         require(surviveSeconds > 0) { "$name: surviveSeconds must be positive" }
         require(ink > 0) { "$name: ink must be positive" }
+        require(starInk > 0 && starInk <= ink) { "$name: starInk must be between 0 and ink" }
+        require(beeSpeed > 0) { "$name: beeSpeed must be positive" }
+        require(friction >= 0) { "$name: friction must not be negative" }
         require(puppies.isNotEmpty()) { "$name: needs a puppy" }
         require(hives.isNotEmpty()) { "$name: needs a hive" }
     }

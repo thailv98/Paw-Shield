@@ -1,0 +1,124 @@
+{
+  "worlds": [
+    {
+      "id": "meadow",
+      "name": "Sunny Meadow",
+      "theme": {
+        "skyTop": "#BFE9FF",
+        "skyBottom": "#FFF4D6",
+        "terrain": "#9BCF7A",
+        "liquid": "#4DB4E8",
+        "accent": "#FFD166",
+        "weather": "clouds"
+      },
+      "levels": [
+        { "id": "meadow/01", "icon": "shield" },
+        { "id": "meadow/02", "icon": "shield" },
+        { "id": "meadow/03", "icon": "hive" },
+        { "id": "meadow/04", "icon": "shield" },
+        { "id": "meadow/05", "icon": "shield" },
+        { "id": "meadow/06", "icon": "roof" },
+        { "id": "meadow/07", "icon": "friends" },
+        { "id": "meadow/08", "icon": "slope" },
+        { "id": "meadow/09", "icon": "slope" },
+        { "id": "meadow/10", "icon": "hive" }
+      ]
+    },
+    {
+      "id": "lake",
+      "name": "Ripple Lake",
+      "theme": {
+        "skyTop": "#A8E6E1",
+        "skyBottom": "#EAFBF3",
+        "terrain": "#7FC4A0",
+        "liquid": "#3FA7DC",
+        "accent": "#5CC8F0",
+        "weather": "clouds"
+      },
+      "levels": [
+        { "id": "lake/01", "icon": "water" },
+        { "id": "lake/02", "icon": "water" },
+        { "id": "lake/03", "icon": "water" },
+        { "id": "lake/04", "icon": "water" },
+        { "id": "lake/05", "icon": "shield" },
+        { "id": "lake/06", "icon": "friends" },
+        { "id": "lake/07", "icon": "water" },
+        { "id": "lake/08", "icon": "hive" },
+        { "id": "lake/09", "icon": "friends" },
+        { "id": "lake/10", "icon": "hive" }
+      ]
+    },
+    {
+      "id": "canyon",
+      "name": "Amber Canyon",
+      "theme": {
+        "skyTop": "#FFD9A0",
+        "skyBottom": "#FFF1D6",
+        "terrain": "#D99A6C",
+        "liquid": "#4DB4E8",
+        "accent": "#FF9F45",
+        "weather": "clouds"
+      },
+      "levels": [
+        { "id": "canyon/01", "icon": "slope" },
+        { "id": "canyon/02", "icon": "boulder" },
+        { "id": "canyon/03", "icon": "spikes" },
+        { "id": "canyon/04", "icon": "boulder" },
+        { "id": "canyon/05", "icon": "slope" },
+        { "id": "canyon/06", "icon": "spikes" },
+        { "id": "canyon/07", "icon": "roof" },
+        { "id": "canyon/08", "icon": "boulder" },
+        { "id": "canyon/09", "icon": "roof" },
+        { "id": "canyon/10", "icon": "spikes" }
+      ]
+    },
+    {
+      "id": "frost",
+      "name": "Frosty Peaks",
+      "theme": {
+        "skyTop": "#C5D8F7",
+        "skyBottom": "#F4F8FF",
+        "terrain": "#B5D2F0",
+        "liquid": "#6FA8DC",
+        "accent": "#9FC6FF",
+        "weather": "snow"
+      },
+      "levels": [
+        { "id": "frost/01", "icon": "shield" },
+        { "id": "frost/02", "icon": "boulder" },
+        { "id": "frost/03", "icon": "shield" },
+        { "id": "frost/04", "icon": "slope" },
+        { "id": "frost/05", "icon": "roof" },
+        { "id": "frost/06", "icon": "boulder" },
+        { "id": "frost/07", "icon": "friends" },
+        { "id": "frost/08", "icon": "slope" },
+        { "id": "frost/09", "icon": "water" },
+        { "id": "frost/10", "icon": "hive" }
+      ]
+    },
+    {
+      "id": "ember",
+      "name": "Ember Isles",
+      "theme": {
+        "skyTop": "#F7A98B",
+        "skyBottom": "#FFE0B5",
+        "terrain": "#8D6B78",
+        "liquid": "#FF6B3D",
+        "accent": "#FF7F6B",
+        "weather": "embers"
+      },
+      "levels": [
+        { "id": "ember/01", "icon": "water" },
+        { "id": "ember/02", "icon": "water" },
+        { "id": "ember/03", "icon": "friends" },
+        { "id": "ember/04", "icon": "boulder" },
+        { "id": "ember/05", "icon": "roof" },
+        { "id": "ember/06", "icon": "slope" },
+        { "id": "ember/07", "icon": "boulder" },
+        { "id": "ember/08", "icon": "friends" },
+        { "id": "ember/09", "icon": "spikes" },
+        { "id": "ember/10", "icon": "hive" }
+      ]
+    }
+  ]
+}

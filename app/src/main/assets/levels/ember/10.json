@@ -1,0 +1,23 @@
+{
+  "name": "The Queen's Swarm",
+  "hint": "The last stand",
+  "surviveSeconds": 15,
+  "ink": 10.5,
+  "starInk": 9.5,
+  "beeSpeed": 1.3,
+  "puppies": [
+    { "x": 5, "y": 8.25 }
+  ],
+  "hives": [
+    { "x": 1.2, "y": 3.5, "bees": 5 },
+    { "x": 8.8, "y": 3.5, "bees": 5 },
+    { "x": 2, "y": 13, "bees": 3, "delay": 1 },
+    { "x": 8, "y": 13, "bees": 3, "delay": 1 }
+  ],
+  "solids": [
+    { "x": 5.0, "y": 9.0, "w": 2.6, "h": 0.5 }
+  ],
+  "hazards": [
+    { "kind": "water", "x": 5.0, "y": 19.5, "w": 20, "h": 9 }
+  ]
+}

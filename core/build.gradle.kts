@@ -15,11 +15,11 @@ kotlin {
 }
 
 // Tests play the real shipped levels rather than copies of them.
-val levelsDir = rootProject.layout.projectDirectory.dir("app/src/main/assets/levels")
+val contentDir = rootProject.layout.projectDirectory.dir("app/src/main/assets")
 
 tasks.test {
-    inputs.dir(levelsDir)
-    systemProperty("levels.dir", levelsDir.asFile.path)
+    inputs.dir(contentDir)
+    systemProperty("content.dir", contentDir.asFile.path)
 }
 
 dependencies {
