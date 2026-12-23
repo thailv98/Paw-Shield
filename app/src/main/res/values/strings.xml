@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paw Shield</string>
+    <string name="choose_level">Choose a level</string>
+    <string name="level_title">%1$d. %2$s</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="restart">Restart</string>
+    <string name="next_level">Next level</string>
+    <string name="levels">Levels</string>
+    <string name="paused">Paused</string>
+    <string name="won_title">Safe and sound!</string>
+    <string name="won_message">Not a single bee got the better of you.</string>
+    <string name="lost_title">Oh no!</string>
+    <string name="lost_stung">The bees got to the puppy.</string>
+    <string name="lost_hazard">The puppy ended up in danger.</string>
+    <string name="lost_fell">The puppy fell down.</string>
+    <string name="ink_left">Ink left</string>
+    <string name="seconds_left">%1$d seconds left</string>
+    <string name="game_area">Game area. Draw one line to protect the puppy.</string>
+</resources>

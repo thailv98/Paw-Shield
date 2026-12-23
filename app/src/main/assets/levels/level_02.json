@@ -1,0 +1,13 @@
+{
+  "name": "Both Sides",
+  "hint": "Bees come from the left and the right",
+  "surviveSeconds": 8,
+  "ink": 12,
+  "puppies": [{ "x": 5, "y": 10.2 }],
+  "hives": [
+    { "x": 1.2, "y": 6, "bees": 4 },
+    { "x": 8.8, "y": 6, "bees": 4 }
+  ],
+  "solids": [{ "x": 5, "y": 11, "w": 5, "h": 0.6 }],
+  "hazards": [{ "kind": "water", "x": 5, "y": 17, "w": 20, "h": 5 }]
+}

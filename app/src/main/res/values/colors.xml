@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sky">#BFE9FF</color>
+    <color name="ink">#37324A</color>
+    <color name="panel">#FFFDF5</color>
+    <color name="accent">#FF9F45</color>
+    <color name="scrim">#99241F36</color>
+    <color name="track">#66FFFFFF</color>
+</resources>

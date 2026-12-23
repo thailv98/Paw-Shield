@@ -1,0 +1,13 @@
+{
+  "name": "Over the Water",
+  "hint": "Catch the puppy before it gets wet",
+  "surviveSeconds": 8,
+  "ink": 16,
+  "puppies": [{ "x": 5, "y": 9.7 }],
+  "hives": [{ "x": 5, "y": 3.5, "bees": 5 }],
+  "solids": [
+    { "x": -1.1, "y": 17.5, "w": 7.8, "h": 13 },
+    { "x": 11.1, "y": 17.5, "w": 7.8, "h": 13 }
+  ],
+  "hazards": [{ "kind": "water", "x": 5, "y": 18, "w": 4.4, "h": 8 }]
+}

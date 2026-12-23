@@ -1,0 +1,9 @@
+{
+  "name": "First Shield",
+  "hint": "Draw a line around the puppy to keep the bees out",
+  "surviveSeconds": 8,
+  "ink": 14,
+  "puppies": [{ "x": 5, "y": 12.5 }],
+  "hives": [{ "x": 5, "y": 4, "bees": 5 }],
+  "solids": [{ "x": 5, "y": 18.5, "w": 20, "h": 11 }]
+}

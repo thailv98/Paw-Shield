@@ -1,0 +1,19 @@
+{
+  "name": "Spiky Perch",
+  "hint": "Hook the shield over the edge",
+  "surviveSeconds": 9,
+  "ink": 11,
+  "puppies": [{ "x": 5, "y": 10.5 }],
+  "hives": [
+    { "x": 1.2, "y": 5, "bees": 4 },
+    { "x": 8.8, "y": 5, "bees": 4 }
+  ],
+  "solids": [
+    { "x": 5, "y": 12, "w": 2.4, "h": 2 },
+    { "x": 5, "y": 18.5, "w": 20, "h": 11 }
+  ],
+  "hazards": [
+    { "kind": "spikes", "x": 1.9, "y": 12.75, "w": 3.8, "h": 0.5 },
+    { "kind": "spikes", "x": 8.1, "y": 12.75, "w": 3.8, "h": 0.5 }
+  ]
+}
