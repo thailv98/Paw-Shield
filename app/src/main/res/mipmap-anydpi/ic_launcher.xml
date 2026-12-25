@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Before adaptive icons: the same two layers, cropped like a rounded square. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@color/ic_launcher_background" />
-    <item android:drawable="@drawable/ic_launcher_foreground" />
+    <item
+        android:bottom="-12dp"
+        android:drawable="@drawable/ic_launcher_background"
+        android:left="-12dp"
+        android:right="-12dp"
+        android:top="-12dp" />
+    <item
+        android:bottom="-12dp"
+        android:drawable="@drawable/ic_launcher_foreground"
+        android:left="-12dp"
+        android:right="-12dp"
+        android:top="-12dp" />
 </layer-list>

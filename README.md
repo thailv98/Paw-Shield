@@ -84,6 +84,15 @@ Music and effects are synthesised by a script, which needs Python with numpy and
 python3 tools/audio/generate.py app/src/main/res/raw
 ```
 
+The launcher icon and the store pictures (`store/icon-512.png`, `store/feature-graphic-1024x500.jpg`)
+are drawn by `StoreArtTest` with the same painters as the game. To draw them again after a change:
+
+```bash
+ART_DIR=/tmp/art ./gradlew :app:testDebugUnitTest --tests '*StoreArtTest*'
+```
+
+Then copy `drawable-*/ic_launcher_*.png` into `app/src/main/res` and the other two into `store`.
+
 The font is Baloo 2 under the SIL Open Font License, which is in `app/src/main/assets/licenses`.
 
 ## Making a variant
@@ -102,4 +111,4 @@ The font is Baloo 2 under the SIL Open Font License, which is in `app/src/main/a
 - **Look:** change `Palette` and `colors.xml`, or replace a painter in `render`. `PuppyPose` and
   `PuppyAnimator` do not depend on how the hero is drawn.
 - **Sound:** change the script or replace the files in `res/raw`.
-- **Identity:** change `applicationId`, `app_name` and the launcher icon.
+- **Identity:** change `applicationId`, `app_name`, and redraw the icon and store pictures with `StoreArtTest`.
